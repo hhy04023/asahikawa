@@ -1,15 +1,15 @@
 {
   "source_name": "國土交通省 道路情報提供系統",
   "source_url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spTukokisei_81_1.html?page=10&zoom=9&ido=43.770&keido=142.365",
-  "fetched_at": "2026-12-01T14:20:09.022Z",
-  "official_updated_at": "2026年12月01日23時20分更新",
+  "fetched_at": "2026-12-01T16:28:08.059Z",
+  "official_updated_at": "2026年12月02日01時25分更新",
   "meshes": [
     "6542"
   ],
   "status": {
     "label": "通行止資訊あり",
     "summary": "旭川周邊目前有 19 件通行止資訊，出發前請開啟官方地圖確認區間。",
-    "restrictions": 23,
+    "restrictions": 19,
     "closures": 19,
     "chains": 0
   },
@@ -22,42 +22,6 @@
       "to": "比布北ＩＣ",
       "starts_at": "2026-12-01 20:09:00",
       "icon": "icon_stop.png"
-    },
-    {
-      "id": "243d10f6b9e452c2",
-      "type": "車線規制",
-      "road": "国道39号",
-      "from": "旭川市４条通１８丁目",
-      "to": "旭川市永山２条１９丁目",
-      "starts_at": "2026-12-01 21:00:00",
-      "icon": "icon_kisei_shasen.png"
-    },
-    {
-      "id": "243cfddaf44e16bd",
-      "type": "移動規制",
-      "road": "国道40号",
-      "from": "旭川市旭町１条１丁目",
-      "to": "旭川市末広１条４丁目",
-      "starts_at": "2026-09-28 21:00:00",
-      "icon": "icon_kisei_idou.png"
-    },
-    {
-      "id": "243d34d33d0906ca",
-      "type": "移動規制",
-      "road": "国道40号",
-      "from": "旭川市末広１条４丁目",
-      "to": "旭川市末広東１条１２丁目",
-      "starts_at": "2026-11-30 21:00:00",
-      "icon": "icon_kisei_idou.png"
-    },
-    {
-      "id": "243cfddaf44e1750",
-      "type": "片側交互通行",
-      "road": "国道40号",
-      "from": "上川郡比布町新町４丁目",
-      "to": "上川郡比布町新町５丁目",
-      "starts_at": "2026-11-16 21:00:00",
-      "icon": "icon_kisei_katagawa.png"
     },
     {
       "id": "243cfddaf449a571",
