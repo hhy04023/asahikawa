@@ -1,28 +1,19 @@
 {
   "source_name": "國土交通省 道路情報提供系統",
   "source_url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spTukokisei_81_1.html?page=10&zoom=9&ido=43.770&keido=142.365",
-  "fetched_at": "2026-12-01T20:40:04.798Z",
-  "official_updated_at": "2026年12月02日05時40分更新",
+  "fetched_at": "2026-12-01T22:20:07.098Z",
+  "official_updated_at": "2026年12月02日07時20分更新",
   "meshes": [
     "6542"
   ],
   "status": {
     "label": "通行止資訊あり",
-    "summary": "旭川周邊目前有 19 件通行止資訊，出發前請開啟官方地圖確認區間。",
-    "restrictions": 19,
-    "closures": 19,
+    "summary": "旭川周邊目前有 18 件通行止資訊，出發前請開啟官方地圖確認區間。",
+    "restrictions": 18,
+    "closures": 18,
     "chains": 0
   },
   "items": [
-    {
-      "id": "243fbb1f05a427bd",
-      "type": "通行止",
-      "road": "旭川紋別自動車道",
-      "from": "比布ＪＣＴ",
-      "to": "比布北ＩＣ",
-      "starts_at": "2026-12-01 20:09:00",
-      "icon": "icon_stop.png"
-    },
     {
       "id": "243cfddaf449a571",
       "type": "通行止",
