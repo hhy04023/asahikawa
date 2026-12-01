@@ -1,16 +1,16 @@
 {
   "source_name": "國土交通省 道路情報提供系統",
   "source_url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spTukokisei_81_1.html?page=10&zoom=9&ido=43.770&keido=142.365",
-  "fetched_at": "2026-11-30T23:40:21.569Z",
-  "official_updated_at": "2026年12月01日08時40分更新",
+  "fetched_at": "2026-12-01T00:42:56.995Z",
+  "official_updated_at": "2026年12月01日09時40分更新",
   "meshes": [
     "6542"
   ],
   "status": {
     "label": "通行止資訊あり",
-    "summary": "旭川周邊目前有 17 件通行止資訊，出發前請開啟官方地圖確認區間。",
-    "restrictions": 18,
-    "closures": 17,
+    "summary": "旭川周邊目前有 18 件通行止資訊，出發前請開啟官方地圖確認區間。",
+    "restrictions": 19,
+    "closures": 18,
     "chains": 0
   },
   "items": [
@@ -138,6 +138,15 @@
       "from": "上富良野町国有林（白銀ゲート）",
       "to": "美瑛町国有林（望岳台ゲート）",
       "starts_at": "2026-10-19 11:00:00",
+      "icon": "icon_stop_winter.png"
+    },
+    {
+      "id": "243fba16c2634762",
+      "type": "冬期通行止",
+      "road": "道道966号 十勝岳温泉美瑛線",
+      "from": "美瑛町国有林（望岳台ゲート）",
+      "to": "美瑛町字白金（銀瑛ゲート）",
+      "starts_at": "2026-12-01 11:00:00",
       "icon": "icon_stop_winter.png"
     },
     {
