@@ -49,6 +49,7 @@
     @media (max-width:640px) { .shell { padding:12px 12px 34px; } .panel { padding:20px 16px; border-radius:20px; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .nearby-card { min-height:54px; padding:9px 11px; } .theme-magazine .nearby-card::after { top:9px; bottom:9px; } }
     @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
   </style>
+  <link rel="stylesheet" href="assets/guide.css">
 </head>
 <body>
   <main class="shell">
@@ -73,6 +74,7 @@
   </main>
   <script>
     document.body.classList.toggle("theme-magazine", new URLSearchParams(location.search).get("theme") === "magazine");
+    if (document.body.classList.contains("theme-magazine")) document.querySelector(".back").href = "magazine.html";
     const iconPaths = {
       restaurant:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v7M8 3v7M5 6.5h3M6.5 10v11M16 3v18M16 3c2.2 1.1 3.2 3.1 3.2 5.4V12H16"/></svg>',
       ramen:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M5.5 12c.5 5 2.7 7.5 6.5 7.5s6-2.5 6.5-7.5M7 8.5c1.4-1.8 3.1-2.7 5-2.7s3.6.9 5 2.7M3 4l4 3M21 4l-4 3"/></svg>',
