@@ -1,19 +1,28 @@
 {
   "source_name": "國土交通省 道路情報提供系統",
   "source_url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spTukokisei_81_1.html?page=10&zoom=9&ido=43.770&keido=142.365",
-  "fetched_at": "2026-12-08T13:59:51.521Z",
-  "official_updated_at": "2026年12月08日22時55分更新",
+  "fetched_at": "2026-12-09T00:38:33.908Z",
+  "official_updated_at": "2026年12月09日09時35分更新",
   "meshes": [
     "6542"
   ],
   "status": {
     "label": "通行止資訊あり",
     "summary": "旭川周邊目前有 18 件通行止資訊，出發前請開啟官方地圖確認區間。",
-    "restrictions": 18,
+    "restrictions": 19,
     "closures": 18,
     "chains": 0
   },
   "items": [
+    {
+      "id": "243fba7ae062719a",
+      "type": "片側交互通行",
+      "road": "国道452号",
+      "from": "芦別市芦別",
+      "to": "芦別市芦別",
+      "starts_at": "2026-12-07 08:30:00",
+      "icon": "icon_kisei_katagawa.png"
+    },
     {
       "id": "243cfddaf449a571",
       "type": "通行止",
