@@ -1,26 +1,35 @@
 {
   "source_name": "國土交通省 道路情報提供系統",
   "source_url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spTukokisei_81_1.html?page=10&zoom=9&ido=43.770&keido=142.365",
-  "fetched_at": "2026-12-16T03:38:49.580Z",
-  "official_updated_at": "2026年12月16日12時35分更新",
+  "fetched_at": "2026-12-16T14:54:39.448Z",
+  "official_updated_at": "2026年12月16日23時50分更新",
   "meshes": [
     "6542"
   ],
   "status": {
     "label": "通行止資訊あり",
     "summary": "旭川周邊目前有 18 件通行止資訊，出發前請開啟官方地圖確認區間。",
-    "restrictions": 19,
+    "restrictions": 20,
     "closures": 18,
     "chains": 0
   },
   "items": [
     {
-      "id": "24400be38c236d9f",
+      "id": "24400be38c236dcf",
       "type": "片側交互通行",
-      "road": "国道452号",
-      "from": "芦別市芦別",
-      "to": "芦別市芦別",
-      "starts_at": "2026-12-14 08:30:00",
+      "road": "国道38号",
+      "from": "富良野市末広町",
+      "to": "富良野市末広町",
+      "starts_at": "2026-10-26 21:00:00",
+      "icon": "icon_kisei_katagawa.png"
+    },
+    {
+      "id": "24400bf05a64dbd0",
+      "type": "片側交互通行",
+      "road": "国道237号",
+      "from": "上川郡美瑛町",
+      "to": "上川郡美瑛町",
+      "starts_at": "2026-11-16 21:00:00",
       "icon": "icon_kisei_katagawa.png"
     },
     {
