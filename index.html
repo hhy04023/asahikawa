@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#123248">
+  <meta name="theme-color" content="#2e5553">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
   <meta name="description" content="旭川與周邊滑雪、美食、購物地點整理。">
   <meta property="og:title" content="旭川地點清單">
   <meta property="og:description" content="旭川與周邊滑雪、美食、購物地點整理。">
@@ -13,7 +15,7 @@
   <title>旭川地點清單</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -93,7 +95,7 @@
     .tag-filter { flex: 0 0 auto; border: 1px solid #d8e6e4; border-radius: 999px; padding: 5px 10px; background: #f7fbfa; color: #50707b; font-size: 11px; font-weight: 800; cursor: pointer; }
     .tag-filter[aria-pressed="true"] { border-color: #5c8996; background: #dceef0; color: #214d5d; }
     .results-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 2px 12px; }
-    .results-head h2 { margin: 0; font-size: 17px; }
+    .results-head h1, .results-head h2 { margin: 0; font-size: 17px; }
     .count { color: var(--muted); font-size: 12px; white-space: nowrap; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
     .card { min-width: 0; padding: 16px; border: 1px solid var(--card-border, rgba(214,226,226,.9)); border-radius: 19px; background: var(--card-bg, white); box-shadow: 0 6px 22px rgba(25,58,74,.055); }
@@ -152,7 +154,7 @@
     .theme-magazine .library-button { border-color:#aebeb4; border-radius:0; background:#fffdf8; color:#315651; font-family:"Noto Serif TC","Source Han Serif TC",serif; }
     .theme-magazine .library-button.primary { border-color:#2e5553; background:#2e5553; color:#fffdf7; }
     .theme-magazine .results-head { margin-top:26px; padding-bottom:13px; border-bottom:2px solid #2e5553; }
-    .theme-magazine .results-head h2 { font-family:"Noto Serif TC","Source Han Serif TC",serif; font-size:23px; letter-spacing:.08em; }
+    .theme-magazine .results-head h1, .theme-magazine .results-head h2 { font-family:"Noto Serif TC","Source Han Serif TC",serif; font-size:23px; letter-spacing:.08em; }
     .theme-magazine .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
     .theme-magazine .card { --sticker-paper:#dfe9b2; position:relative; padding:18px; border:1px solid #d7d0c2 !important; border-radius:0; background-color:#fffdf7 !important; background-image:repeating-linear-gradient(0deg,rgba(76,66,46,.025) 0,rgba(76,66,46,.025) 1px,transparent 1px,transparent 4px) !important; box-shadow:3px 4px 0 rgba(75,83,65,.08); }
     .theme-magazine .card.sticker-food { --sticker-paper:#f6c76d; background-color:#fff5dd !important; }
@@ -255,51 +257,77 @@
 </head>
 <body class="theme-magazine">
   <main class="shell">
-    <header class="hero" aria-label="旭川冬季雪景封面插畫">
-      <img class="hero-art" src="assets/asahikawa-winter-cover-v2.png" alt="旭川冬季旅遊插畫">
-    </header>
-
-    <section class="location-panel" aria-label="目前位置的天氣與道路摘要">
-      <div class="location-panel-top">
-        <div class="location-summary" aria-live="polite">
-          <div class="location-pin" aria-hidden="true">⌖</div>
-          <div><strong id="location-title">目前位置的天氣與道路摘要</strong><span id="location-detail">允許定位後，可查看目前位置的即時天氣；道路資訊會整理為旭川地區摘要。</span></div>
+    <div class="masthead-split">
+      <header class="hero" aria-label="旭川冬季雪景封面插畫">
+        <img class="hero-art" src="assets/optimized/asahikawa-winter-cover-v2.jpg" alt="旭川冬季旅遊插畫" decoding="async">
+        <div class="hero-caption-bar">
+          <strong>ASAHIKAWA · 旭川冬旅小誌</strong>
+          <span>125 SPOTS · MAPCODE · TABELOG</span>
         </div>
-        <button id="locate-now" class="locate-now" type="button">⌖ 使用位置</button>
+      </header>
+
+      <section class="location-panel" aria-label="目前位置的天氣與道路摘要">
+        <div class="location-panel-top">
+          <div class="location-summary" aria-live="polite">
+            <div class="location-pin" aria-hidden="true">⌖</div>
+            <div><strong id="location-title">目前位置的天氣與道路摘要</strong><span id="location-detail">允許定位後，可查看目前位置的即時天氣；道路資訊會整理為旭川地區摘要。</span></div>
+          </div>
+          <button id="locate-now" class="locate-now" type="button">⌖ 使用位置</button>
+        </div>
+        <div id="location-weather" class="location-weather" hidden aria-live="polite">
+          <div class="location-weather-item"><span class="location-weather-label">天氣</span><strong id="location-condition" class="location-weather-value">—</strong></div>
+          <div class="location-weather-item"><span class="location-weather-label">氣溫／體感</span><strong id="location-temperature" class="location-weather-value">—</strong></div>
+          <div class="location-weather-item"><span class="location-weather-label">風速／陣風</span><strong id="location-wind" class="location-weather-value">—</strong></div>
+          <div class="location-weather-item"><span class="location-weather-label">降水／降雪</span><strong id="location-precipitation" class="location-weather-value">—</strong></div>
+        </div>
+        <div class="road-summary" aria-live="polite">
+          <div class="road-summary-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 3 5 21M17 3l2 18M12 5v3M12 12v3M12 19v2"/></svg></div>
+          <div><strong id="road-summary-title">旭川地區道路摘要・讀取中</strong><span id="road-summary-detail">正在讀取由 GitHub Actions 定時更新的官方道路管制資料。</span><a id="road-source-link" class="road-source-link" href="https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spTukokisei_81_1.html?page=10&amp;zoom=9&amp;ido=43.770&amp;keido=142.365" target="_blank" rel="noopener noreferrer">查看國土交通省官方完整地圖</a><details id="road-details" class="road-details" hidden><summary id="road-details-summary">展開查看管制區間</summary><ul id="road-items" class="road-items"></ul></details></div>
+        </div>
+        <p id="location-note" class="location-note">位置只用於本次查詢，不會儲存在網站。定位功能需使用 HTTPS 網址並由瀏覽器授權。</p>
+      </section>
+    </div>
+
+    <nav class="zine-topbar" aria-label="全站導覽">
+      <div class="zine-nav">
+        <a class="zine-nav-link" href="index.html" aria-current="page"><svg class="zine-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10.2a6 6 0 1 1 12 0C18 15.8 12 21 12 21Z"/><circle cx="12" cy="10.8" r="2.2"/></svg><span>地點清單</span></a>
+        <a class="zine-nav-link" href="itinerary.html"><svg class="zine-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 9.5h17M8 13.5h3M8 17h6"/></svg><span>每日行程</span></a>
+        <a class="zine-nav-link" href="nearby.html"><svg class="zine-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><polygon points="15.2 8.8 13.4 13.4 8.8 15.2 10.6 10.6 15.2 8.8"/></svg><span>附近搜尋</span></a>
       </div>
-      <div id="location-weather" class="location-weather" hidden aria-live="polite">
-        <div class="location-weather-item"><span class="location-weather-label">天氣</span><strong id="location-condition" class="location-weather-value">—</strong></div>
-        <div class="location-weather-item"><span class="location-weather-label">氣溫／體感</span><strong id="location-temperature" class="location-weather-value">—</strong></div>
-        <div class="location-weather-item"><span class="location-weather-label">風速／陣風</span><strong id="location-wind" class="location-weather-value">—</strong></div>
-        <div class="location-weather-item"><span class="location-weather-label">降水／降雪</span><strong id="location-precipitation" class="location-weather-value">—</strong></div>
-      </div>
-      <div class="road-summary" aria-live="polite">
-        <div class="road-summary-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 3 5 21M17 3l2 18M12 5v3M12 12v3M12 19v2"/></svg></div>
-        <div><strong id="road-summary-title">旭川地區道路摘要・讀取中</strong><span id="road-summary-detail">正在讀取由 GitHub Actions 定時更新的官方道路管制資料。</span><a id="road-source-link" class="road-source-link" href="https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spTukokisei_81_1.html?page=10&amp;zoom=9&amp;ido=43.770&amp;keido=142.365" target="_blank" rel="noopener noreferrer">查看國土交通省官方完整地圖</a></div>
-      </div>
-      <p id="location-note" class="location-note">位置只用於本次查詢，不會儲存在網站。定位功能需使用 HTTPS 網址並由瀏覽器授權。</p>
-    </section>
+    </nav>
 
     <p class="intro">將地點儲存到你的收藏，加入行程標籤，或建立自己的地點卡片。資料保存在目前瀏覽器。</p>
 
     <section class="controls" aria-label="地點搜尋與分類">
-      <label class="search-wrap">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="search" class="search" type="search" placeholder="搜尋地點、菜系或 MapCode" autocomplete="off" aria-label="搜尋地點、菜系或 MapCode">
-      </label>
-      <nav id="filters" class="filters" aria-label="地點分類"></nav>
-      <nav id="tag-filters" class="tag-filters" aria-label="我的標籤"></nav>
-      <div class="library-actions">
-        <button id="add-place" class="library-button primary" type="button">＋ 新增地點</button>
-        <button id="saved-places" class="library-button" type="button"><svg class="action-icon icon-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.3c0 5-8.8 10.1-8.8 10.1S3.2 13.3 3.2 8.3A4.8 4.8 0 0 1 12 5.6a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>我的收藏 <span id="saved-count"></span></button>
-        <a class="library-button nearby-link" href="nearby.html">⌖ 附近搜尋</a>
+      <div class="controls-top-row">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search" class="search" type="search" placeholder="搜尋地點、菜系或 MapCode" autocomplete="off" aria-label="搜尋地點、菜系或 MapCode">
+          <button id="search-clear" class="search-clear" type="button" aria-label="清除搜尋" hidden>✕</button>
+        </div>
+        <div class="library-actions">
+          <button id="add-place" class="library-button primary" type="button">＋ 新增地點</button>
+          <button id="saved-places" class="library-button" type="button" aria-pressed="false"><svg class="action-icon icon-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.3c0 5-8.8 10.1-8.8 10.1S3.2 13.3 3.2 8.3A4.8 4.8 0 0 1 12 5.6a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>我的收藏 <span id="saved-count"></span></button>
+          <button id="backup-btn" class="library-button" type="button">⇅ 備份資料</button>
+        </div>
       </div>
+      <div id="filters-wrap" class="filters-wrap">
+        <nav id="filters" class="filters" aria-label="地點分類"></nav>
+      </div>
+      <nav id="tag-filters" class="tag-filters" aria-label="我的標籤"></nav>
     </section>
 
     <section id="results-section" aria-labelledby="section-title">
       <div class="results-head">
-        <h2 id="section-title">旭川與近郊地點</h2>
-        <span id="count" class="count" aria-live="polite"></span>
+        <h1 id="section-title">旭川與近郊地點</h1>
+        <div class="results-meta">
+          <span id="count" class="count" aria-live="polite"></span>
+          <select id="sort-select" class="sort-select" aria-label="排序方式">
+            <option value="default">預設排序</option>
+            <option value="rating-desc">食べログ 評分由高到低</option>
+            <option value="name-asc">名稱排序</option>
+          </select>
+        </div>
       </div>
       <div id="grid" class="grid"></div>
     </section>
@@ -307,6 +335,7 @@
     <p class="note">滑雪場卡片的天氣與氣溫為天氣模型資料，積雪深度為模型估算，非滑雪場現場實測；頁面開啟期間每 30 分鐘更新。資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>。食べログ分數會更新，點擊分數可查看店家頁面。MapCode 依目前行程資料整理；若地圖搜尋結果不符，請以目的地名稱與地址核對。</p>
     <footer class="footer">ASAHIKAWA · 個人旅行地點清單 · Weather data by Open-Meteo</footer>
   </main>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="回到頂部">↑ 頂部</button>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="place-dialog" aria-labelledby="place-dialog-title">
     <form id="place-form" class="dialog-form">
@@ -324,11 +353,28 @@
   <dialog id="tag-dialog" aria-labelledby="tag-dialog-title">
     <form id="tag-form" class="dialog-form">
       <h2 id="tag-dialog-title">管理標籤</h2>
-      <p class="dialog-help">點擊標籤即可移除。</p>
+      <p class="dialog-help">點擊已加入的標籤即可移除。</p>
       <div id="tag-list" class="tag-list"></div>
+      <div id="tag-suggestions-wrap" hidden>
+        <p class="dialog-sublabel">快速套用既有標籤</p>
+        <div id="tag-suggestions" class="tag-suggestions"></div>
+      </div>
       <label class="form-field">新增標籤<input name="tag" maxlength="24" placeholder="例如 必吃、第一天、已去過" autocomplete="off"></label>
       <div class="dialog-actions"><button type="button" data-close-dialog>完成</button><button class="submit" type="submit">加入標籤</button></div>
     </form>
+  </dialog>
+  <dialog id="backup-dialog" aria-labelledby="backup-dialog-title">
+    <div class="dialog-form">
+      <h2 id="backup-dialog-title">備份與匯入資料</h2>
+      <p class="dialog-help">收藏、行程標籤與自訂地點都存在目前瀏覽器，可下載 JSON 備份或傳給旅伴匯入。</p>
+      <p id="backup-summary" class="backup-summary"></p>
+      <div class="backup-actions">
+        <button id="export-data" class="backup-btn primary" type="button">↓ 下載備份檔（.json）</button>
+        <button id="import-trigger" class="backup-btn" type="button">↑ 匯入備份檔（合併至現有資料）</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </div>
+      <div class="dialog-actions"><button type="button" data-close-dialog>關閉</button></div>
+    </div>
   </dialog>
 
   <script type="module">
@@ -467,10 +513,10 @@
     };
     places.find(p => p.name === "Korokoro 橡子 麵包店").map = "Korokoro Neighborhood Bakery";
     places.find(p => p.name === "独酌 三四郎").map = "独酌 三四郎, Asahikawa, Hokkaido";
-    const categories = ["全部", "我的收藏", "滑雪", "餐廳", "住宿", "交通", "購物", "溫泉休閒", "娛樂", "景點"];
+    const categories = ["全部", "滑雪", "餐廳", "住宿", "交通", "購物", "溫泉休閒", "娛樂", "景點"];
     const categoryLabels = {"溫泉休閒":"溫泉"};
-    const placeGroups = categories.slice(2);
-    const iconPaths = {"餐廳":"assets/category-illustrations/restaurant-sticker.png", "景點":"assets/category-illustrations/attractions-sticker-v2.png", "滑雪":"assets/category-illustrations/snowboard-sticker-v2.png", "娛樂":"assets/category-illustrations/entertainment-sticker-v2.png", "購物":"assets/category-illustrations/shopping-sticker-v2.png", "溫泉休閒":"assets/category-illustrations/onsen-sticker-v2.png", "住宿":"assets/category-illustrations/lodging-sticker-v2.png", "交通":"assets/category-illustrations/transport-sticker-v2.png"};
+    const placeGroups = categories.slice(1);
+    const iconPaths = {"餐廳":"assets/optimized/restaurant-sticker.png", "景點":"assets/optimized/attractions-sticker-v2.png", "滑雪":"assets/optimized/snowboard-sticker-v2.png", "娛樂":"assets/optimized/entertainment-sticker-v2.png", "購物":"assets/optimized/shopping-sticker-v2.png", "溫泉休閒":"assets/optimized/onsen-sticker-v2.png", "住宿":"assets/optimized/lodging-sticker-v2.png", "交通":"assets/optimized/transport-sticker-v2.png"};
     const stickerShapes = {"餐廳":"food", "景點":"sight", "滑雪":"snow", "娛樂":"play", "購物":"shop", "溫泉休閒":"onsen", "住宿":"stay", "交通":"move"};
     const categoryStyles = {"餐廳":"--card-bg:#fff8ed;--card-border:#f1ddba", "景點":"--card-bg:#f7f6ff;--card-border:#dddaf4", "滑雪":"--card-bg:#d6ecfa;--card-border:#a8d3eb", "娛樂":"--card-bg:#fff1f2;--card-border:#f1cbd1", "購物":"--card-bg:#fff9ee;--card-border:#f1dfbd", "溫泉休閒":"--card-bg:#effaff;--card-border:#ccebf2", "住宿":"--card-bg:#fff8f0;--card-border:#f0dec5", "交通":"--card-bg:#f1f8ff;--card-border:#d2e3f4"};
     const storageKeys = {custom:"asahikawa-custom-places", saved:"asahikawa-saved-places", tags:"asahikawa-place-tags"};
@@ -481,6 +527,7 @@
     places.forEach((place, index) => { place.id = `official-${index}`; place.builtIn = true; });
     let selected = "全部";
     let selectedTag = "全部";
+    let sortMode = "default";
     let customPlaces = readStorage(storageKeys.custom, []);
     if (!Array.isArray(customPlaces)) customPlaces = [];
     const storedSavedPlaceIds = readStorage(storageKeys.saved, []);
@@ -491,17 +538,29 @@
     let taggingPlaceId = null;
     const weatherCache = new Map();
     const filters = document.querySelector("#filters");
+    const filtersWrap = document.querySelector("#filters-wrap");
     const tagFilters = document.querySelector("#tag-filters");
     const grid = document.querySelector("#grid");
     const search = document.querySelector("#search");
+    const searchClear = document.querySelector("#search-clear");
+    const sortSelect = document.querySelector("#sort-select");
     const count = document.querySelector("#count");
     const toast = document.querySelector("#toast");
+    const savedPlacesBtn = document.querySelector("#saved-places");
     const savedCount = document.querySelector("#saved-count");
     const placeDialog = document.querySelector("#place-dialog");
     const placeForm = document.querySelector("#place-form");
     const tagDialog = document.querySelector("#tag-dialog");
     const tagForm = document.querySelector("#tag-form");
     const tagList = document.querySelector("#tag-list");
+    const tagSuggestionsWrap = document.querySelector("#tag-suggestions-wrap");
+    const tagSuggestions = document.querySelector("#tag-suggestions");
+    const backupDialog = document.querySelector("#backup-dialog");
+    const backupSummary = document.querySelector("#backup-summary");
+    const exportDataBtn = document.querySelector("#export-data");
+    const importTriggerBtn = document.querySelector("#import-trigger");
+    const importFileInput = document.querySelector("#import-file");
+    const backToTopBtn = document.querySelector("#back-to-top");
     const locateNow = document.querySelector("#locate-now");
     const locationTitle = document.querySelector("#location-title");
     const locationDetail = document.querySelector("#location-detail");
@@ -510,6 +569,9 @@
     const roadSummaryTitle = document.querySelector("#road-summary-title");
     const roadSummaryDetail = document.querySelector("#road-summary-detail");
     const roadSourceLink = document.querySelector("#road-source-link");
+    const roadDetails = document.querySelector("#road-details");
+    const roadDetailsSummary = document.querySelector("#road-details-summary");
+    const roadItemsList = document.querySelector("#road-items");
     let currentLocationCoords = null;
 
     async function loadRoadSummary() {
@@ -521,6 +583,11 @@
         const updated = road.official_updated_at ? ` 官方資料更新：${road.official_updated_at}。` : "";
         roadSummaryDetail.textContent = `${road.status?.summary || "目前無法產生道路摘要，請查看官方完整地圖。"}${updated}`;
         if (road.source_url) roadSourceLink.href = road.source_url;
+        if (Array.isArray(road.items) && road.items.length) {
+          roadDetailsSummary.textContent = `展開查看 ${road.items.length} 筆管制區間`;
+          roadItemsList.innerHTML = road.items.map(item => `<li><span class="road-item-badge">${escapeHtml(item.type || "管制")}</span><strong>${escapeHtml(item.road || "")}</strong><br>${escapeHtml(item.from || "")}${item.to ? ` ～ ${escapeHtml(item.to)}` : ""}</li>`).join("");
+          roadDetails.hidden = false;
+        }
       } catch {
         roadSummaryTitle.textContent = "旭川地區道路摘要・資料暫時無法取得";
         roadSummaryDetail.textContent = "目前無法讀取定時更新的官方道路資料，請直接查看官方完整地圖。";
@@ -643,16 +710,21 @@
       box.querySelector('[data-wx="wind"]').textContent = data.wind;
       box.querySelector('[data-wx="status"]').textContent = `模型資料時間 ${data.time.replace("T", " ")}（日本時間）`;
     }
+    function updateFilterOverflow() {
+      const hasRight = filters.scrollWidth - filters.clientWidth - filters.scrollLeft > 8;
+      filtersWrap.classList.toggle("has-overflow-right", hasRight);
+    }
     function drawFilters() {
-      filters.innerHTML = categories.map(c => {
-        const favorite = c === "我的收藏";
-        return `<button class="filter${favorite ? " favorite-filter" : ""}" type="button" aria-pressed="${selected === c}" data-category="${c}"${favorite ? ' aria-label="我的收藏" title="我的收藏"' : ""}>${favorite ? icons.heart : (categoryLabels[c] || c)}</button>`;
-      }).join("");
+      filters.innerHTML = categories.map(c => `<button class="filter" type="button" aria-pressed="${selected === c}" data-category="${c}">${categoryLabels[c] || c}</button>`).join("");
       filters.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
         selected = button.dataset.category;
         drawFilters();
         drawPlaces();
       }));
+      const isSavedActive = selected === "我的收藏";
+      savedPlacesBtn.setAttribute("aria-pressed", String(isSavedActive));
+      savedPlacesBtn.classList.toggle("is-active", isSavedActive);
+      requestAnimationFrame(updateFilterOverflow);
     }
     function drawTagFilters() {
       const tags = allTags();
@@ -672,21 +744,28 @@
         const matchesSearch = [place.name, place.group, place.cuisine || "", place.intro, place.code, ...tagsFor(place.id)].join(" ").toLocaleLowerCase().includes(term);
         return hasSelectedCategory && hasSelectedTag && matchesSearch;
       });
-      if (selected === "滑雪") visible.sort((a,b) => Number(Boolean(b.skiResort)) - Number(Boolean(a.skiResort)));
+      if (sortMode === "rating-desc") {
+        visible.sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+      } else if (sortMode === "name-asc") {
+        visible.sort((a, b) => a.name.localeCompare(b.name, "zh-Hant"));
+      } else if (selected === "滑雪") {
+        visible.sort((a,b) => Number(Boolean(b.skiResort)) - Number(Boolean(a.skiResort)));
+      }
+      searchClear.hidden = !search.value.length;
       count.textContent = `${visible.length} 個地點`;
       savedCount.textContent = savedPlaceIds.size ? `(${savedPlaceIds.size})` : "";
       if (!visible.length) {
         grid.innerHTML = `<div class="empty">沒有符合的地點。試試其他分類、標籤或搜尋字詞。</div>`;
         return;
       }
-      grid.innerHTML = visible.map(p => {
+      grid.innerHTML = visible.map((p, idx) => {
         const saved = savedPlaceIds.has(p.id);
         const tags = tagsFor(p.id);
         const googleMapsUrl = escapeHtml(mapUrlOverrides[p.name] || makeMapsUrl(p.map || p.name));
         return `
         <article class="card sticker-${stickerShapes[p.group] || "sight"}" style="${categoryStyles[p.group]}">
           <div class="place-story">
-          <img class="category-icon" src="${iconPaths[p.group]}" alt="" aria-hidden="true">
+          <img class="category-icon" src="${iconPaths[p.group]}" alt="" aria-hidden="true" width="82" height="82" loading="${idx < 9 ? "eager" : "lazy"}" decoding="async">
           <div class="card-top">
             <h3 class="title">${escapeHtml(p.name)}</h3>
           </div>
@@ -805,6 +884,77 @@
         drawTagFilters();
         drawPlaces();
       }));
+      const suggestions = allTags().filter(tag => !tags.includes(tag));
+      tagSuggestionsWrap.hidden = !suggestions.length;
+      tagSuggestions.innerHTML = suggestions.map(tag => `<button class="tag-suggest-chip" type="button" data-add-tag="${escapeHtml(tag)}">＋ ${escapeHtml(tag)}</button>`).join("");
+      tagSuggestions.querySelectorAll("[data-add-tag]").forEach(button => button.addEventListener("click", () => {
+        const nextTag = button.dataset.addTag;
+        const current = tagsFor(taggingPlaceId);
+        if (!current.includes(nextTag)) tagsByPlace[taggingPlaceId] = [...current, nextTag];
+        writeStorage(storageKeys.tags, tagsByPlace);
+        renderTagList();
+        drawTagFilters();
+        drawPlaces();
+      }));
+    }
+    function openBackupDialog() {
+      backupSummary.textContent = `目前本機資料：${savedPlaceIds.size} 個收藏地點、${customPlaces.length} 個自訂地點、${allTags().length} 個行程標籤。`;
+      backupDialog.showModal();
+    }
+    function exportBackup() {
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        saved: [...savedPlaceIds],
+        custom: customPlaces,
+        tags: tagsByPlace
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `asahikawa-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      announce("已下載備份檔");
+    }
+    async function importBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (Array.isArray(data.saved)) data.saved.forEach(id => typeof id === "string" && savedPlaceIds.add(id));
+        if (Array.isArray(data.custom)) {
+          const existingIds = new Set(customPlaces.map(item => item.id));
+          data.custom.forEach(item => {
+            if (item && item.name && item.id && !existingIds.has(item.id)) {
+              customPlaces.push({...item, builtIn:false});
+              existingIds.add(item.id);
+            }
+          });
+        }
+        if (data.tags && typeof data.tags === "object" && !Array.isArray(data.tags)) {
+          Object.entries(data.tags).forEach(([placeId, list]) => {
+            if (!Array.isArray(list)) return;
+            const merged = new Set([...tagsFor(placeId), ...list.filter(item => typeof item === "string" && item.trim())]);
+            tagsByPlace[placeId] = [...merged];
+          });
+        }
+        writeStorage(storageKeys.saved, [...savedPlaceIds]);
+        writeStorage(storageKeys.custom, customPlaces);
+        writeStorage(storageKeys.tags, tagsByPlace);
+        drawFilters();
+        drawTagFilters();
+        drawPlaces();
+        backupDialog.close();
+        announce("已匯入並合併備份資料");
+      } catch {
+        announce("備份檔格式不正確，無法匯入");
+      } finally {
+        importFileInput.value = "";
+      }
     }
     function saveTag(event) {
       event.preventDefault();
@@ -819,15 +969,37 @@
       drawPlaces();
     }
     search.addEventListener("input", drawPlaces);
+    searchClear.addEventListener("click", () => {
+      search.value = "";
+      search.focus();
+      drawPlaces();
+    });
+    sortSelect.addEventListener("change", () => {
+      sortMode = sortSelect.value;
+      drawPlaces();
+    });
+    filters.addEventListener("scroll", updateFilterOverflow, {passive:true});
+    window.addEventListener("resize", updateFilterOverflow, {passive:true});
+    window.addEventListener("scroll", () => {
+      backToTopBtn.classList.toggle("show", window.scrollY > 500);
+    }, {passive:true});
+    backToTopBtn.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
     document.querySelector("#add-place").addEventListener("click", () => openPlaceDialog());
-    document.querySelector("#saved-places").addEventListener("click", () => {
-      selected = "我的收藏";
+    savedPlacesBtn.addEventListener("click", () => {
+      selected = selected === "我的收藏" ? "全部" : "我的收藏";
       drawFilters();
       drawPlaces();
     });
+    document.querySelector("#backup-btn").addEventListener("click", openBackupDialog);
+    exportDataBtn.addEventListener("click", exportBackup);
+    importTriggerBtn.addEventListener("click", () => importFileInput.click());
+    importFileInput.addEventListener("change", importBackup);
     placeForm.addEventListener("submit", savePlace);
     tagForm.addEventListener("submit", saveTag);
     document.querySelectorAll("[data-close-dialog]").forEach(button => button.addEventListener("click", () => button.closest("dialog").close()));
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
     loadRoadSummary();
     drawFilters();
     drawTagFilters();

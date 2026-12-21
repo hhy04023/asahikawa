@@ -3,36 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#123248">
+  <meta name="theme-color" content="#2e5553">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
   <meta name="description" content="使用目前位置搜尋旭川附近店家與旅遊設施。">
   <title>附近搜尋 | ASAHIKAWA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root { --ink:#263e43; --muted:#62766d; --blue:#476d63; --blue-dark:#2e5553; --paper:#fffdf7; --line:#d7d0c2; --shadow:3px 4px 0 rgba(75,83,65,.08); }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; background-color:#f3eee3; background-image:linear-gradient(90deg,rgba(89,75,47,.025) 1px,transparent 1px),linear-gradient(rgba(89,75,47,.02) 1px,transparent 1px); background-size:18px 18px; color:var(--ink); font-family:"Noto Serif TC","Source Han Serif TC","Noto Serif JP","Source Han Serif",serif; line-height:1.5; }
-    .shell { width:min(100%,920px); margin:0 auto; padding:16px 16px 48px; }
+    .shell { width:min(100%,1120px); margin:0 auto; padding:16px 22px 64px; }
     .back { display:inline-flex; align-items:center; gap:6px; margin-bottom:18px; color:#315c6a; font-size:13px; font-weight:800; text-decoration:none; }
-    .panel { padding:24px; border:1px solid #d7d0c2; border-radius:16px; background:#fffdf7; box-shadow:var(--shadow); }
+    .panel { padding:24px; border:1px solid var(--zine-line, #d9d2c4); border-radius:var(--zine-radius, 6px); background:var(--zine-surface, #fffdf8); box-shadow:var(--zine-shadow); }
     .eyebrow { margin:0; color:#6b8877; font-size:10px; font-weight:800; letter-spacing:.18em; }
-    h1 { margin:5px 0 8px; font-size:clamp(25px,5vw,36px); line-height:1.25; }
-    .lead { max-width:620px; margin:0; color:#536a77; font-size:14px; }
-    .location { display:flex; align-items:center; gap:13px; margin:21px 0 15px; padding:15px; border:1px solid #cbdacf; border-radius:12px; background:#f2f7f1; }
-    .pin { display:grid; flex:0 0 40px; width:40px; height:40px; place-items:center; border:1px solid rgba(49,89,81,.14); border-radius:10px; background:#d8e0ad; color:#37554a; font-size:20px; }
+    h1, h2 { font-family:var(--zine-serif, "Noto Serif TC", serif); }
+    h1 { margin:5px 0 8px; font-size:clamp(25px,5vw,34px); line-height:1.25; }
+    .lead { max-width:620px; margin:0; color:var(--zine-ink-soft, #485e57); font-size:14px; }
+    .location { display:flex; align-items:center; gap:13px; margin:20px 0 14px; padding:14px; border:1px solid #d4dfd7; border-radius:var(--zine-radius, 6px); background:var(--zine-surface-tint, #eef3ee); }
+    .pin { display:grid; flex:0 0 40px; width:40px; height:40px; place-items:center; border:1px solid #c9d8cd; border-radius:var(--zine-radius, 6px); background:var(--zine-surface, #fffdf8); color:var(--zine-accent, #274c46); font-size:20px; }
     .location strong { display:block; font-size:14px; }
     .location span { display:block; margin-top:2px; color:var(--muted); font-size:12px; }
     button { font:inherit; }
-    .locate { width:100%; min-height:45px; border:1px solid rgba(49,89,81,.16); border-radius:10px; background:#d8e0ad; color:#37554a; box-shadow:2px 3px 0 rgba(69,89,73,.12); font-size:14px; font-weight:800; cursor:pointer; }
+    .locate { width:100%; min-height:45px; border:1px solid #2e5553; border-radius:10px; background:#2e5553; color:#fffdf7; box-shadow:2px 3px 0 rgba(41,72,63,.16); font-size:14px; font-weight:800; cursor:pointer; }
+    .locate:hover { background:#234442; }
     .locate:disabled { opacity:.62; cursor:wait; }
+    .presets { margin-top:14px; }
+    .presets-label { margin:0 0 8px; color:#5a7068; font-size:12px; font-weight:800; }
+    .preset-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .preset-btn { min-height:38px; padding:6px 12px; border:1px solid var(--zine-line, #d9d2c4); border-radius:var(--zine-radius, 6px); background:var(--zine-surface, #fffdf8); color:var(--zine-ink, #223b35); font-size:12px; font-weight:700; cursor:pointer; }
+    .preset-btn[aria-pressed="true"] { border-color:var(--zine-accent, #274c46); background:var(--zine-accent, #274c46); color:var(--zine-surface, #fffdf8); }
+    .custom-search { display:flex; gap:8px; margin-top:14px; }
+    .custom-search input { flex:1; min-width:0; min-height:var(--zine-control, 42px); padding:0 12px; border:1px solid var(--zine-line, #d9d2c4); border-radius:var(--zine-radius, 6px); background:var(--zine-surface, #fffdf8); color:var(--zine-ink, #223b35); font:inherit; font-size:14px; }
+    .custom-search button { flex:0 0 auto; min-height:var(--zine-control, 42px); padding:0 14px; border:1px solid var(--zine-accent, #274c46); border-radius:var(--zine-radius, 6px); background:var(--zine-accent, #274c46); color:var(--zine-surface, #fffdf8); font-size:13px; font-weight:700; cursor:pointer; }
+    .custom-search button:disabled { opacity:.5; cursor:not-allowed; }
     .notice { margin:12px 0 0; color:#657b85; font-size:11px; }
     .section { margin-top:26px; }
     .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
     h2 { margin:0; font-size:19px; }
     .count { color:var(--muted); font-size:12px; }
     .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:13px; }
-    .nearby-card { display:flex; min-height:56px; align-items:center; gap:9px; padding:10px 12px; border:1px solid #d7d0c2; border-radius:10px; background:#fffdf7; color:#294656; text-decoration:none; box-shadow:2px 3px 0 rgba(75,83,65,.08); transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease; }
+    .nearby-card { display:flex; min-height:56px; align-items:center; gap:9px; padding:10px 12px; border:1px solid var(--zine-line, #d9d2c4); border-radius:var(--zine-radius, 6px); background:var(--zine-surface, #fffdf8); color:var(--zine-ink, #223b35); text-decoration:none; box-shadow:var(--zine-shadow); transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease; }
     .nearby-card:hover { transform:translateY(-2px); border-color:#9cbbb9; box-shadow:3px 5px 0 rgba(68,84,77,.12); }
     .nearby-card[aria-disabled="true"] { opacity:.55; pointer-events:none; }
     .nearby-icon { display:block; flex:0 0 23px; width:23px; height:23px; color:#46756b; }
@@ -51,9 +64,15 @@
   </style>
   <link rel="stylesheet" href="assets/guide.css">
 </head>
-<body>
+<body class="theme-magazine">
   <main class="shell">
-    <a class="back" href="index.html">← 回到旭川地點清單</a>
+    <nav class="zine-topbar" aria-label="全站導覽">
+      <div class="zine-nav">
+        <a class="zine-nav-link" href="index.html"><svg class="zine-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10.2a6 6 0 1 1 12 0C18 15.8 12 21 12 21Z"/><circle cx="12" cy="10.8" r="2.2"/></svg><span>地點清單</span></a>
+        <a class="zine-nav-link" href="itinerary.html"><svg class="zine-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 9.5h17M8 13.5h3M8 17h6"/></svg><span>每日行程</span></a>
+        <a class="zine-nav-link" href="nearby.html" aria-current="page"><svg class="zine-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><polygon points="15.2 8.8 13.4 13.4 8.8 15.2 10.6 10.6 15.2 8.8"/></svg><span>附近搜尋</span></a>
+      </div>
+    </nav>
     <section class="panel" aria-labelledby="nearby-title">
       <p class="eyebrow">NEARBY SEARCH</p>
       <h1 id="nearby-title">從目前位置找附近店家</h1>
@@ -63,6 +82,19 @@
         <div><strong id="location-title">尚未使用目前位置</strong><span id="location-detail">請先授權定位，搜尋範圍才會以你所在位置為中心。</span></div>
       </div>
       <button id="locate" class="locate" type="button">⌖ 使用目前位置</button>
+      <div class="presets">
+        <p class="presets-label">或先選擇常用基準點（免定位也能先預覽）：</p>
+        <div id="preset-row" class="preset-row">
+          <button class="preset-btn" type="button" data-lat="43.762700" data-lng="142.358600" data-name="旭川車站" aria-pressed="false">旭川車站</button>
+          <button class="preset-btn" type="button" data-lat="43.670800" data-lng="142.447500" data-name="旭川機場" aria-pressed="false">旭川機場</button>
+          <button class="preset-btn" type="button" data-lat="43.768500" data-lng="142.479600" data-name="旭山動物園" aria-pressed="false">旭山動物園</button>
+          <button class="preset-btn" type="button" data-lat="43.346800" data-lng="142.391600" data-name="富良野車站" aria-pressed="false">富良野車站</button>
+        </div>
+      </div>
+      <form id="custom-search-form" class="custom-search">
+        <input id="custom-query" type="search" placeholder="輸入自訂關鍵字（例如 燒肉、雪具店）" autocomplete="off" aria-label="自訂附近搜尋關鍵字">
+        <button id="custom-search-btn" type="submit" disabled>搜尋</button>
+      </form>
       <p class="notice">位置僅用於本次搜尋，不會儲存在本網站。定位功能需要 HTTPS 網址與瀏覽器授權。</p>
     </section>
 
@@ -73,8 +105,7 @@
     <footer class="footer">ASAHIKAWA · 附近搜尋會在 Google Maps 開啟</footer>
   </main>
   <script>
-    document.body.classList.toggle("theme-magazine", new URLSearchParams(location.search).get("theme") === "magazine");
-    if (document.body.classList.contains("theme-magazine")) document.querySelector(".back").href = "magazine.html";
+    document.body.classList.add("theme-magazine");
     const iconPaths = {
       restaurant:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v7M8 3v7M5 6.5h3M6.5 10v11M16 3v18M16 3c2.2 1.1 3.2 3.1 3.2 5.4V12H16"/></svg>',
       ramen:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M5.5 12c.5 5 2.7 7.5 6.5 7.5s6-2.5 6.5-7.5M7 8.5c1.4-1.8 3.1-2.7 5-2.7s3.6.9 5 2.7M3 4l4 3M21 4l-4 3"/></svg>',
@@ -98,6 +129,10 @@
     const locate = document.querySelector("#locate");
     const locationTitle = document.querySelector("#location-title");
     const locationDetail = document.querySelector("#location-detail");
+    const presetButtons = [...document.querySelectorAll(".preset-btn")];
+    const customForm = document.querySelector("#custom-search-form");
+    const customQuery = document.querySelector("#custom-query");
+    const customSearchBtn = document.querySelector("#custom-search-btn");
     let coords = null;
 
     function mapsUrl(query) {
@@ -105,8 +140,12 @@
       const [lat, lng] = coords;
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}&center=${lat},${lng}&zoom=15`;
     }
+    function setPresetActive(activeBtn) {
+      presetButtons.forEach(btn => btn.setAttribute("aria-pressed", String(btn === activeBtn)));
+    }
     function renderCategories() {
       document.querySelector("#category-count").textContent = `${categories.length} 種分類`;
+      customSearchBtn.disabled = !coords;
       grid.innerHTML = categories.map(category => `<a class="nearby-card" href="${mapsUrl(category.query)}" target="_blank" rel="noopener noreferrer" aria-disabled="${!coords}" data-query="${category.query}"><span class="nearby-icon" aria-hidden="true">${iconPaths[category.icon]}</span><span class="nearby-name">${category.label}</span></a>`).join("");
     }
     function showLocationError(message) {
@@ -117,7 +156,7 @@
     }
     function requestLocation() {
       if (!navigator.geolocation) {
-        showLocationError("此瀏覽器不支援定位功能。");
+        showLocationError("此瀏覽器不支援定位功能，可直接選擇下方預設基準點。");
         return;
       }
       locate.disabled = true;
@@ -126,17 +165,34 @@
       locationDetail.textContent = "請在瀏覽器提示中允許定位。";
       navigator.geolocation.getCurrentPosition(position => {
         coords = [position.coords.latitude.toFixed(6), position.coords.longitude.toFixed(6)];
+        setPresetActive(null);
         locationTitle.textContent = "已使用目前位置";
         locationDetail.textContent = `北緯 ${coords[0]}，東經 ${coords[1]}。請選擇分類開啟 Google Maps。`;
         locate.disabled = false;
         locate.textContent = "⌖ 更新目前位置";
         renderCategories();
       }, error => {
-        const messages = {1:"你尚未允許定位。可在瀏覽器設定中允許後再試一次。",2:"目前位置暫時無法取得，請確認定位服務是否已開啟。",3:"取得位置逾時，請再試一次。"};
+        const messages = {1:"你尚未允許定位。可在瀏覽器設定中允許，或直接點選下方預設基準點。",2:"目前位置暫時無法取得，可先使用下方預設基準點。",3:"取得位置逾時，可再試一次或選擇預設基準點。"};
         showLocationError(messages[error.code] || "目前位置暫時無法取得，請稍後再試。");
       }, {enableHighAccuracy:true, timeout:12000, maximumAge:300000});
     }
+    presetButtons.forEach(button => button.addEventListener("click", () => {
+      coords = [button.dataset.lat, button.dataset.lng];
+      setPresetActive(button);
+      locationTitle.textContent = `已選擇基準點：${button.dataset.name}`;
+      locationDetail.textContent = `北緯 ${coords[0]}，東經 ${coords[1]}。現在可直接點選分類或輸入關鍵字開啟 Google Maps。`;
+      renderCategories();
+    }));
+    customForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const term = customQuery.value.trim();
+      if (!coords || !term) return;
+      window.open(mapsUrl(term), "_blank", "noopener,noreferrer");
+    });
     locate.addEventListener("click", requestLocation);
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
     renderCategories();
   </script>
 </body>
