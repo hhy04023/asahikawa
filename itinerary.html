@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2e5553">
-  <meta name="description" content="旭川冬季旅行每日行程表，串接地點清單、MapCode 一鍵複製與 Google Maps 當日多點路線。">
-  <title>每日行程表 | 旭川地點清單</title>
+  <meta name="theme-color" content="#274c46">
+  <meta name="description" content="東京・北海道・旭川冬季旅遊手冊：航班住宿、每日行程、交通、記帳、行李準備與打卡地點一站管理，支援匯出分享給同行友人。">
+  <title>旅遊手冊 & 每日行程 | 旭川冬旅小誌</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,70 +13,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/guide.css">
   <style>
-    :root {
-      --ink: #263e43;
-      --muted: #5d6e67;
-      --teal: #2e5553;
-      --paper: #fffdf7;
-      --line: #d7d0c2;
-      --shadow: 3px 4px 0 rgba(75, 83, 65, .08);
-    }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: var(--zine-bg, #f6f1e7);
-      background-image: linear-gradient(90deg, rgba(89, 75, 47, .026) 1px, transparent 1px),
-                        linear-gradient(rgba(89, 75, 47, .022) 1px, transparent 1px);
-      background-size: 20px 20px;
-      color: var(--zine-ink, #223b35);
-      font-family: var(--zine-sans, "Noto Sans TC", sans-serif);
-      line-height: 1.6;
-    }
+    body { margin: 0; min-height: 100vh; line-height: 1.6; }
     button, input, textarea, select { font: inherit; }
     .shell { width: min(100%, 1120px); margin: 0 auto; padding: 16px 22px 64px; }
 
-    /* Top Nav */
-    .top-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 40px;
-      color: #315651;
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .back-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .top-nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 40px;
-      padding: 0 13px;
-      border: 1px solid var(--zine-line, #d9d2c4);
-      border-radius: var(--zine-radius, 6px);
-      background: var(--zine-surface, #fffdf8);
-      color: var(--zine-ink, #223b35);
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .nav-btn:hover { border-color: var(--zine-accent, #274c46); }
-
-    /* Magazine Masthead Panel */
+    /* Editorial Masthead */
     .masthead {
       padding: 20px 22px;
       border: 1px solid var(--zine-line, #d9d2c4);
@@ -93,39 +36,93 @@
     }
     .eyebrow {
       margin: 0;
-      color: #627f74;
+      color: var(--zine-muted, #6c7f78);
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: .2em;
+      letter-spacing: .18em;
     }
     .masthead h1 {
       margin: 4px 0 6px;
-      font-size: clamp(24px, 4vw, 32px);
+      font-family: var(--zine-serif);
+      font-size: clamp(24px, 4vw, 31px);
       letter-spacing: .06em;
       line-height: 1.25;
-      color: var(--guide-ink);
+      color: var(--zine-ink);
     }
     .masthead-lead {
       margin: 0;
-      color: #53665d;
+      color: var(--zine-ink-soft, #485e57);
       font-size: 13px;
     }
-    .meta-edit-btn {
-      min-height: 38px;
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .zine-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: var(--zine-control, 42px);
       padding: 0 14px;
       border: 1px solid var(--zine-line, #d9d2c4);
       border-radius: var(--zine-radius, 6px);
-      background: var(--zine-surface-tint, #eef3ee);
-      color: var(--zine-accent, #274c46);
+      background: var(--zine-surface, #fffdf8);
+      color: var(--zine-ink, #223b35);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .zine-btn:hover { border-color: var(--zine-accent); background: var(--zine-surface-tint); }
+    .zine-btn.primary {
+      border-color: var(--zine-accent, #274c46);
+      background: var(--zine-accent, #274c46);
+      color: var(--zine-surface, #fffdf8);
+    }
+    .zine-btn.primary:hover { background: var(--zine-accent-hover, #1d3a35); }
+    .zine-btn[aria-disabled="true"] { opacity: .48; pointer-events: none; }
+
+    .trip-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .trip-drawer {
+      margin-top: 12px;
+      border-top: 1px dashed var(--zine-line);
+      padding-top: 10px;
+    }
+    .trip-drawer summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border: 1px solid var(--zine-line);
+      border-radius: var(--zine-radius);
+      background: var(--zine-surface-tint);
+      color: var(--zine-ink);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      list-style: none;
     }
-    .trip-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 16px;
+    .trip-drawer summary::-webkit-details-marker { display: none; }
+    .trip-drawer summary::before { content: "▸"; font-size: 11px; transition: transform .15s ease; }
+    .trip-drawer[open] summary::before { transform: rotate(90deg); }
+    .trip-quick-summary {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--zine-ink-soft);
+    }
+    .trip-quick-pill {
+      padding: 3px 10px;
+      border: 1px solid #d4dfd7;
+      border-radius: var(--zine-radius-pill);
+      background: var(--zine-surface-tint);
+      font-weight: 700;
     }
     .meta-card {
       padding: 12px 14px;
@@ -145,38 +142,38 @@
       margin-top: 4px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--guide-ink);
+      color: var(--zine-ink);
       white-space: pre-line;
       overflow-wrap: anywhere;
     }
 
-    /* Sticky Day Tabs Bar */
-    .day-controls {
+    /* Sticky Handbook Section Tabs */
+    .handbook-tabs-wrap {
       position: sticky;
       top: 0;
-      z-index: 20;
-      margin-top: 18px;
-      padding: 12px 0;
-      border-top: 2px solid #385d56;
-      border-bottom: 1px solid #bdb8a9;
-      background: rgba(247, 242, 232, .95);
+      z-index: 25;
+      margin-top: 16px;
+      padding: 10px 0;
+      border-top: 2px solid var(--zine-line-strong, #274c46);
+      border-bottom: 1px solid var(--zine-line, #d9d2c4);
+      background: rgba(246, 241, 231, .96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
-    .day-tabs-wrap { position: relative; }
-    .day-tabs {
+    .handbook-tabs {
       display: flex;
-      align-items: center;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 2px;
       scrollbar-width: none;
     }
-    .day-tabs::-webkit-scrollbar { display: none; }
-    .day-tab {
+    .handbook-tabs::-webkit-scrollbar { display: none; }
+    .hb-tab {
       flex: 0 0 auto;
-      min-height: 40px;
-      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
       border: 1px solid var(--zine-line, #d9d2c4);
       border-radius: var(--zine-radius, 6px);
       background: var(--zine-surface, #fffdf8);
@@ -184,202 +181,156 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, color .15s ease;
+    }
+    .hb-tab:hover { border-color: var(--zine-accent); color: var(--zine-ink); }
+    .hb-tab[aria-selected="true"] {
+      border-color: var(--zine-accent);
+      background: var(--zine-accent);
+      color: var(--zine-surface);
+    }
+
+    /* Panels & Editorial Cards */
+    .tab-panel { margin-top: 18px; }
+    .tab-panel[hidden] { display: none; }
+
+    .section-card {
+      padding: 18px 20px;
+      border: 1px solid var(--zine-line);
+      border-radius: var(--zine-radius);
+      background: var(--zine-surface);
+      box-shadow: var(--zine-shadow);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--zine-line);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--zine-serif);
+      font-size: 20px;
+      letter-spacing: .05em;
+      color: var(--zine-ink);
+    }
+
+    .cards-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cards-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .zine-item-card {
+      padding: 16px;
+      border: 1px solid var(--zine-line);
+      border-top: 3px solid var(--zine-accent);
+      border-radius: var(--zine-radius);
+      background: var(--zine-surface);
+      box-shadow: var(--zine-shadow);
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+    .zine-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border: 1px solid #c6d4c9;
+      border-radius: var(--zine-radius-pill);
+      background: var(--zine-surface-tint);
+      color: #3d6257;
+      font-size: 11px;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .zine-item-card h3 { margin: 0; font-family: var(--zine-serif); font-size: 17px; color: var(--zine-ink); }
+    .zine-meta { margin: 0; font-size: 13px; color: var(--zine-ink-soft); white-space: pre-line; }
+    .card-row-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .mini-pill-btn {
+      min-height: 32px;
+      padding: 0 11px;
+      border: 1px solid var(--zine-line);
+      border-radius: var(--zine-radius);
+      background: var(--zine-surface);
+      color: var(--zine-ink);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-pill-btn:hover { border-color: var(--zine-accent); background: var(--zine-surface-tint); }
+    .mini-pill-btn.danger { color: #9c3d35; border-color: #e4c5c2; }
+    .mini-pill-btn.danger:hover { background: #fdf0ef; }
+
+    /* Day Tabs & Timeline */
+    .day-tabs-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+    .day-tabs-bar::-webkit-scrollbar { display: none; }
+    .day-tab {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 6px 14px;
+      border: 1px solid var(--zine-line);
+      border-radius: var(--zine-radius);
+      background: var(--zine-surface);
+      color: var(--zine-ink-soft);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .day-tab[aria-selected="true"] {
-      border-color: var(--zine-accent, #274c46);
-      background: var(--zine-accent, #274c46);
-      color: var(--zine-surface, #fffdf8);
-    }
-    .day-tab-count {
-      font-size: 11px;
-      opacity: .78;
-    }
+    .day-tab[aria-selected="true"] { border-color: var(--zine-accent); background: var(--zine-accent); color: var(--zine-surface); }
     .add-day-btn {
       flex: 0 0 auto;
-      min-height: 40px;
+      min-height: 38px;
       padding: 0 13px;
       border: 1px dashed #9eb5ac;
-      border-radius: var(--zine-radius, 6px);
+      border-radius: var(--zine-radius);
       background: transparent;
-      color: var(--zine-accent, #274c46);
+      color: var(--zine-accent);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-    .add-day-btn:hover { background: rgba(46, 85, 83, .06); }
-
-    /* Day Header & Actions */
     .day-header {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 22px;
       padding-bottom: 12px;
-      border-bottom: 2px solid #2e5553;
+      border-bottom: 2px solid var(--zine-accent);
     }
     .day-title-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .day-header h2 {
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: .06em;
-      color: var(--guide-ink);
-    }
+    .day-header h2 { margin: 0; font-family: var(--zine-serif); font-size: 22px; letter-spacing: .06em; color: var(--zine-ink); }
     .day-date-badge {
       padding: 2px 9px;
       border: 1px solid #c6d4c9;
-      border-radius: 999px;
-      background: #eef4ee;
+      border-radius: var(--zine-radius-pill);
+      background: var(--zine-surface-tint);
       color: #3d6257;
       font-size: 12px;
       font-weight: 700;
     }
-    .day-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .zine-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: var(--zine-control, 42px);
-      padding: 0 14px;
-      border: 1px solid var(--zine-line, #d9d2c4);
-      border-radius: var(--zine-radius, 6px);
-      background: var(--zine-surface, #fffdf8);
-      color: var(--zine-ink, #223b35);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .zine-btn.primary {
-      border-color: var(--zine-accent, #274c46);
-      background: var(--zine-accent, #274c46);
-      color: var(--zine-surface, #fffdf8);
-    }
-    .zine-btn[aria-disabled="true"] {
-      opacity: .5;
-      pointer-events: none;
-    }
+    .day-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* Timeline List */
-    .timeline {
-      position: relative;
-      margin-top: 20px;
-      display: grid;
-      gap: 0;
-    }
-    .timeline-leg {
-      display: grid;
-      grid-template-columns: 88px minmax(0, 1fr);
-      gap: 14px;
-      align-items: center;
-      padding: 6px 18px;
-    }
-    .timeline-leg-line {
-      position: relative;
-      height: 28px;
-      display: grid;
-      place-items: center;
-      padding-right: 12px;
-    }
-    .timeline-leg-line::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: calc(50% - 6px);
-      border-left: 2px dashed #b9c5bd;
-    }
-    .timeline-leg-dot {
-      position: relative;
-      z-index: 1;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1px solid #b9c5bd;
-      background: var(--zine-bg, #f6f1e7);
-      color: #4f6f63;
-      font-size: 10px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-    }
-    .timeline-leg-info {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 11px;
-      color: #5d6e67;
-    }
-    .timeline-leg-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border: 1px dashed #aebeb4;
-      border-radius: 999px;
-      background: rgba(255, 253, 248, .8);
-      color: #274c46;
-      font-size: 11px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .timeline-leg-link:hover {
-      border-style: solid;
-      background: #eef4ee;
-    }
-    .time-select-row {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 6px;
-      align-items: center;
-    }
-    .time-sep {
-      font-weight: 800;
-      color: #4a655e;
-      text-align: center;
-    }
-    .time-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 6px;
-    }
-    .time-preset-btn {
-      padding: 3px 8px;
-      border: 1px solid #cbd7d2;
-      border-radius: 999px;
-      background: #f5f9f6;
-      color: #315651;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .time-preset-btn:hover {
-      border-color: #2e5553;
-      background: #e3efe7;
-    }
+    .timeline { margin-top: 18px; display: grid; gap: 0; }
     .stop-card {
       --cat-accent: #274c46;
-      position: relative;
       display: grid;
       grid-template-columns: 88px minmax(0, 1fr);
       gap: 14px;
       padding: 18px;
-      border: 1px solid var(--zine-line, #d9d2c4);
+      border: 1px solid var(--zine-line);
       border-top: 3px solid var(--cat-accent);
-      border-radius: var(--zine-radius, 6px);
-      background: var(--zine-surface, #fffdf8);
+      border-radius: var(--zine-radius);
+      background: var(--zine-surface);
       box-shadow: var(--zine-shadow);
     }
     .stop-card.sticker-food  { --cat-accent: #d4822a; }
@@ -399,333 +350,138 @@
       padding-right: 12px;
       border-right: 1px dashed #c8c1b2;
     }
-    .stop-index {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #2e5553;
-      color: #fffdf7;
-      font-size: 12px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-    }
-    .stop-time {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 14px;
-      font-weight: 800;
-      color: #29483f;
-    }
-    .stop-group-pill {
-      padding: 2px 7px;
-      border: 1px solid #c6d4c9;
-      border-radius: 7px;
-      background: #eef4ee;
-      color: #3d6257;
-      font-size: 10px;
-      font-weight: 800;
-      text-align: center;
-    }
+    .stop-index { width: 28px; height: 28px; border-radius: 50%; background: var(--zine-accent); color: var(--zine-surface); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+    .stop-time { font-family: var(--zine-mono); font-size: 14px; font-weight: 800; color: var(--zine-ink); }
+    .stop-group-pill { padding: 2px 7px; border: 1px solid #c6d4c9; border-radius: 7px; background: var(--zine-surface-tint); color: #3d6257; font-size: 10px; font-weight: 800; text-align: center; }
     .stop-body { min-width: 0; display: grid; gap: 8px; }
-    .stop-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .stop-title {
-      margin: 0;
-      font-size: 18px;
-      line-height: 1.35;
-      color: var(--guide-ink);
-      overflow-wrap: anywhere;
-    }
-    .stop-reorder {
-      display: flex;
-      gap: 4px;
-      flex: 0 0 auto;
-    }
-    .mini-btn {
-      min-width: 34px;
-      min-height: 34px;
-      padding: 0 8px;
-      border: 1px solid #c6d4c9;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, .85);
-      color: #315651;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .stop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .stop-title { margin: 0; font-family: var(--zine-serif); font-size: 18px; line-height: 1.35; color: var(--zine-ink); overflow-wrap: anywhere; }
+    .stop-reorder { display: flex; gap: 4px; flex: 0 0 auto; }
+    .mini-btn { min-width: 34px; min-height: 34px; padding: 0 8px; border: 1px solid #c6d4c9; border-radius: var(--zine-radius); background: var(--zine-surface); color: var(--zine-ink); font-size: 12px; font-weight: 800; cursor: pointer; }
     .mini-btn:disabled { opacity: .35; cursor: not-allowed; }
-    .stop-memo {
-      margin: 0;
-      padding: 8px 10px;
-      border-left: 3px solid #2e5553;
-      background: rgba(255, 255, 255, .72);
-      color: #3c534a;
-      font-size: 13px;
+    .stop-memo { margin: 0; padding: 8px 10px; border-left: 3px solid var(--zine-accent); background: var(--zine-surface-tint); color: var(--zine-ink-soft); font-size: 13px; }
+    .stop-intro { margin: 0; color: var(--zine-muted); font-size: 12px; }
+    .stop-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--zine-line-soft); }
+    .stop-code { font-family: var(--zine-mono); font-size: 12px; font-weight: 800; color: var(--zine-ink); }
+    .copy-btn { min-height: 34px; padding: 4px 12px; border: 1px solid var(--zine-line); border-radius: var(--zine-radius); background: var(--zine-bg); color: var(--zine-ink); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .rating-link { color: #8f5318; font-size: 12px; font-weight: 800; text-decoration: none; }
+    .stop-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .map-btn { display: inline-flex; flex: 1 1 160px; min-height: var(--zine-control); align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border: 1px solid var(--zine-accent); border-radius: var(--zine-radius); background: var(--zine-accent); color: var(--zine-surface); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .map-btn:hover { background: var(--zine-accent-hover); }
+
+    .timeline-leg { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; align-items: center; padding: 6px 18px; }
+    .timeline-leg-line { position: relative; height: 28px; display: grid; place-items: center; padding-right: 12px; }
+    .timeline-leg-line::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 6px); border-left: 2px dashed #b9c5bd; }
+    .timeline-leg-dot { position: relative; z-index: 1; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #b9c5bd; background: var(--zine-bg); color: var(--zine-accent); font-size: 10px; font-weight: 800; display: grid; place-items: center; }
+    .timeline-leg-info { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--zine-muted); }
+    .timeline-leg-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border: 1px dashed #aebeb4; border-radius: var(--zine-radius-pill); background: var(--zine-surface); color: var(--zine-accent); font-size: 11px; font-weight: 700; text-decoration: none; }
+    .timeline-leg-link:hover { border-style: solid; background: var(--zine-surface-tint); }
+
+    .empty-day { padding: 34px 20px; border: 1px dashed #aebeb4; border-radius: var(--zine-radius); background: rgba(255, 253, 248, .75); color: var(--zine-ink-soft); text-align: center; font-size: 14px; }
+    .day-footer-tools { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+    /* Budget / Packing / Checkin */
+    .budget-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .budget-stat { padding: 12px 14px; border: 1px solid #d4dfd7; border-radius: var(--zine-radius); background: var(--zine-surface-tint); }
+    .budget-stat span { display: block; font-size: 11px; font-weight: 800; color: #4f6f63; }
+    .budget-stat strong { display: block; margin-top: 3px; font-family: var(--zine-serif); font-size: 20px; color: var(--zine-ink); }
+    .budget-breakdown {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--zine-line-soft);
+      border-radius: var(--zine-radius);
+      background: #faf7f0;
     }
-    .stop-intro {
-      margin: 0;
-      color: #566961;
-      font-size: 12px;
-      line-height: 1.7;
-    }
-    .stop-meta-row {
+    .payer-summary {
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px solid #dcd5c8;
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    .stop-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      font-weight: 800;
-      color: #355967;
-    }
-    .copy-btn {
-      min-height: 36px;
-      min-width: 54px;
-      padding: 4px 12px;
+    .payer-pill {
+      padding: 6px 12px;
       border: 1px solid #c6d4c9;
-      border-radius: 8px;
-      background: #edf4f4;
-      color: #315c6a;
+      border-radius: var(--zine-radius-pill);
+      background: var(--zine-surface-tint);
       font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+      color: var(--zine-ink);
     }
-    .rating-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: #8a551d;
-      font-size: 12px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .rating-link:hover { text-decoration: underline; }
-    .stop-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-    .map-btn {
-      display: inline-flex;
-      flex: 1 1 160px;
-      min-height: 42px;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 0 14px;
-      border: 1px solid var(--zine-accent, #274c46);
-      border-radius: var(--zine-radius, 6px);
-      background: var(--zine-accent, #274c46);
-      color: var(--zine-surface, #fffdf8);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .map-btn:hover { background: var(--zine-accent-hover, #1d3a35); }
-    .empty-day {
-      padding: 36px 20px;
-      border: 1px dashed #aebeb4;
-      border-radius: 14px;
-      background: rgba(255, 253, 247, .75);
-      color: #5d6e67;
-      text-align: center;
-      font-size: 14px;
-    }
-    .day-footer-tools {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-    .subtle-btn {
-      min-height: 36px;
-      padding: 0 12px;
-      border: 1px solid #d7d0c2;
-      border-radius: 8px;
-      background: transparent;
-      color: #62766d;
+    .split-preview {
+      padding: 8px 11px;
+      border: 1px dashed var(--zine-line);
+      border-radius: var(--zine-radius);
+      background: var(--zine-surface-tint);
       font-size: 12px;
       font-weight: 700;
-      cursor: pointer;
+      color: var(--zine-accent);
     }
-    .subtle-btn:hover { background: rgba(46, 85, 83, .06); color: #29483f; }
-    .footer {
-      margin-top: 32px;
-      padding-top: 15px;
-      border-top: 1px solid #dbe4e2;
-      color: #697b73;
-      font-size: 11px;
-    }
+    .breakdown-row { display: grid; grid-template-columns: 76px 1fr auto; gap: 10px; align-items: center; font-size: 12px; }
+    .breakdown-bar-bg { height: 7px; border-radius: 999px; background: #e3e7e0; overflow: hidden; }
+    .breakdown-bar-fill { height: 100%; border-radius: 999px; background: var(--zine-accent); }
+    .expense-list { display: grid; gap: 8px; }
+    .expense-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border: 1px solid var(--zine-line); border-radius: var(--zine-radius); background: var(--zine-surface); }
+
+    .packing-progress { margin-bottom: 14px; padding: 12px 14px; border: 1px solid #d4dfd7; border-radius: var(--zine-radius); background: var(--zine-surface-tint); }
+    .progress-bar-bg { height: 8px; margin-top: 8px; border-radius: 999px; background: #d6e2db; overflow: hidden; }
+    .progress-bar-fill { height: 100%; border-radius: 999px; background: var(--zine-accent); transition: width .25s ease; }
+    .packing-groups { display: grid; gap: 14px; }
+    .pack-group-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; padding-bottom: 5px; border-bottom: 1px dashed var(--zine-line); font-family: var(--zine-serif); font-size: 15px; color: var(--zine-ink); }
+    .packing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pack-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border: 1px solid var(--zine-line); border-radius: var(--zine-radius); background: var(--zine-surface); font-size: 13px; }
+    .pack-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+    .pack-item.is-done label { text-decoration: line-through; opacity: .55; }
+
+    .checkin-photo { width: 100%; aspect-ratio: 16 / 10; border-radius: var(--zine-radius); object-fit: cover; background: var(--zine-surface-tint); border: 1px solid var(--zine-line); }
+    .checkin-placeholder { width: 100%; aspect-ratio: 16 / 10; border-radius: var(--zine-radius); border: 1px dashed #aebeb4; background: var(--zine-surface-tint); display: grid; place-items: center; color: var(--zine-muted); font-size: 12px; text-align: center; padding: 10px; }
 
     /* Dialogs */
-    dialog {
-      width: min(calc(100% - 24px), 560px);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 0;
-      background: #fffdf7;
-      color: var(--guide-ink);
-      box-shadow: 0 24px 64px rgba(16, 40, 36, .26);
-    }
+    dialog { width: min(calc(100% - 24px), 560px); border: 1px solid var(--zine-line); border-radius: var(--zine-radius); padding: 0; background: var(--zine-surface); color: var(--zine-ink); box-shadow: 0 24px 64px rgba(16, 40, 36, .26); }
     dialog::backdrop { background: rgba(20, 42, 38, .46); backdrop-filter: blur(3px); }
     .dialog-body { padding: 20px; }
-    .dialog-body h2 { margin: 0 0 12px; font-size: 20px; }
-    .dialog-help { margin: -4px 0 14px; font-size: 12px; color: #5d6e67; }
-    .form-grid { display: grid; gap: 12px; }
-    .field { display: grid; gap: 5px; font-size: 12px; font-weight: 800; color: #4a655e; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #cbd7d2;
-      border-radius: 10px;
-      background: #fff;
-      color: var(--guide-ink);
-      font-size: 14px;
-    }
-    .field textarea { min-height: 76px; resize: vertical; }
-    .picker-filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .picker-filters input { flex: 1 1 180px; min-height: 40px; padding: 0 12px; border: 1px solid #cbd7d2; border-radius: 10px; background: #fff; }
-    .picker-toggle {
-      min-height: 40px;
-      padding: 0 12px;
-      border: 1px solid #aebeb4;
-      border-radius: 10px;
-      background: #fff;
-      color: #315651;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .picker-toggle[aria-pressed="true"] { border-color: #2e5553; background: #2e5553; color: #fffdf7; }
-    .picker-list {
-      max-height: 210px;
-      overflow-y: auto;
-      border: 1px solid #d7d0c2;
-      border-radius: 10px;
-      background: #fff;
-      display: grid;
-      margin-bottom: 12px;
-    }
-    .picker-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      width: 100%;
-      padding: 10px 12px;
-      border: 0;
-      border-bottom: 1px solid #ece7dc;
-      background: transparent;
-      color: var(--guide-ink);
-      text-align: left;
-      cursor: pointer;
-    }
-    .picker-item:last-child { border-bottom: 0; }
-    .picker-item:hover, .picker-item[aria-selected="true"] { background: #e9f1eb; }
+    .dialog-body h2 { margin: 0 0 10px; font-family: var(--zine-serif); font-size: 20px; color: var(--zine-ink); }
+    .dialog-help { margin: 0 0 12px; font-size: 12px; color: var(--zine-ink-soft); }
+    .form-grid { display: grid; gap: 11px; }
+    .field { display: grid; gap: 4px; font-size: 12px; font-weight: 800; color: var(--zine-ink-soft); }
+    .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--zine-line); border-radius: var(--zine-radius); background: #fff; color: var(--zine-ink); font-size: 14px; }
+    .field textarea { min-height: 74px; resize: vertical; }
+    .picker-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .picker-filters input { flex: 1 1 180px; min-height: 40px; padding: 0 12px; border: 1px solid var(--zine-line); border-radius: var(--zine-radius); background: #fff; }
+    .picker-toggle { min-height: 40px; padding: 0 12px; border: 1px solid var(--zine-line); border-radius: var(--zine-radius); background: #fff; color: var(--zine-ink); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .picker-toggle[aria-pressed="true"] { border-color: var(--zine-accent); background: var(--zine-accent); color: var(--zine-surface); }
+    .picker-list { max-height: 210px; overflow-y: auto; border: 1px solid var(--zine-line); border-radius: var(--zine-radius); background: #fff; display: grid; margin-bottom: 12px; }
+    .picker-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--zine-line-soft); background: transparent; color: var(--zine-ink); text-align: left; cursor: pointer; }
+    .picker-item:hover, .picker-item[aria-selected="true"] { background: var(--zine-surface-tint); }
     .picker-item strong { display: block; font-size: 13px; }
-    .picker-item span { display: block; font-size: 11px; color: #62766d; }
-    .picker-global-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 10px;
-      border-bottom: 1px solid #ece7dc;
-      background: #f5f9f6;
-      align-items: center;
-    }
-    .picker-global-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      min-height: 32px;
-      padding: 0 10px;
-      border: 1px solid #9eb5ac;
-      border-radius: 8px;
-      background: #fff;
-      color: #274c46;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .picker-global-btn.primary {
-      border-color: #2e5553;
-      background: #2e5553;
-      color: #fffdf7;
-    }
-    .picker-section-label {
-      padding: 6px 12px;
-      background: #f3eee3;
-      color: #5d6e67;
-      font-size: 11px;
-      font-weight: 800;
-      border-bottom: 1px solid #ece7dc;
-    }
+    .picker-item span { display: block; font-size: 11px; color: var(--zine-muted); }
+    .picker-global-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--zine-line-soft); background: var(--zine-surface-tint); align-items: center; }
+    .picker-global-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; border: 1px solid var(--zine-line); border-radius: var(--zine-radius); background: #fff; color: var(--zine-ink); font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .picker-global-btn.primary { border-color: var(--zine-accent); background: var(--zine-accent); color: var(--zine-surface); }
+    .picker-section-label { padding: 6px 12px; background: #e8efe9; color: var(--zine-ink); font-size: 11px; font-weight: 800; }
+    .time-select-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+    .time-sep { font-weight: 800; color: var(--zine-ink); text-align: center; }
+    .time-presets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .time-preset-btn { padding: 3px 9px; border: 1px solid var(--zine-line); border-radius: var(--zine-radius-pill); background: var(--zine-surface-tint); color: var(--zine-ink); font-size: 11px; font-weight: 700; cursor: pointer; }
     .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-    .dialog-actions button {
-      min-height: 40px;
-      padding: 0 15px;
-      border: 1px solid #aebeb4;
-      border-radius: 10px;
-      background: #fff;
-      color: #315651;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .dialog-actions .submit { border-color: #2e5553; background: #2e5553; color: #fffdf7; }
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(18px + env(safe-area-inset-bottom));
-      z-index: 60;
-      transform: translate(-50%, 14px);
-      opacity: 0;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: #2e5553;
-      color: #fffdf7;
-      font-size: 13px;
-      font-weight: 700;
-      pointer-events: none;
-      transition: .2s ease;
-    }
-    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .dialog-actions button { min-height: 40px; padding: 0 15px; border: 1px solid var(--zine-line); border-radius: var(--zine-radius); background: #fff; color: var(--zine-ink); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .dialog-actions .submit { border-color: var(--zine-accent); background: var(--zine-accent); color: var(--zine-surface); }
 
-    @media (max-width: 720px) {
-      .shell { padding: 14px 14px 48px; }
+    .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 60; transform: translate(-50%, 14px); opacity: 0; padding: 10px 16px; border-radius: 999px; background: var(--zine-accent); color: var(--zine-surface); font-size: 13px; font-weight: 700; pointer-events: none; transition: .2s ease; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--zine-line); color: var(--zine-muted); font-size: 11px; }
+
+    @media (max-width: 780px) {
+      .trip-meta-grid, .cards-grid-2, .cards-grid-3, .budget-summary-grid, .packing-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .shell { padding: 12px 14px calc(92px + env(safe-area-inset-bottom)); }
       .masthead { padding: 16px; }
-      .trip-meta-grid { grid-template-columns: 1fr; }
       .stop-card { grid-template-columns: 1fr; gap: 10px; padding: 15px; }
+      .stop-time-col { flex-direction: row; justify-content: flex-start; padding-right: 0; padding-bottom: 8px; border-right: 0; border-bottom: 1px dashed #c8c1b2; }
       .timeline-leg { grid-template-columns: 1fr; padding: 4px 10px; }
       .timeline-leg-line { display: none; }
-      .stop-time-col {
-        flex-direction: row;
-        justify-content: flex-start;
-        padding-right: 0;
-        padding-bottom: 8px;
-        border-right: 0;
-        border-bottom: 1px dashed #c8c1b2;
-      }
-      .day-actions { width: 100%; }
-      .day-actions .zine-btn { flex: 1 1 140px; }
-      .copy-btn { min-height: 40px; }
+      .toast { bottom: calc(82px + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
@@ -742,38 +498,57 @@
     <header class="masthead">
       <div class="masthead-top">
         <div>
-          <p class="eyebrow">ASAHIKAWA · TRAVEL ITINERARY</p>
-          <h1 id="trip-title">旭川冬季自駕行程表</h1>
-          <p class="masthead-lead">可從旭川 125 個地點挑選，或直接透過 Google Maps 搜尋全球任一地點加入，一站式排定跨區行程與多點路線。</p>
+          <p class="eyebrow">ASAHIKAWA · TRAVEL HANDBOOK</p>
+          <h1 id="trip-title">東京・北海道・旭川冬旅手冊</h1>
+          <p class="masthead-lead">每日行程、旅遊記帳與行李準備一站管理，可下載檔案或複製連結分享給同行友人一鍵代入。</p>
         </div>
-        <div class="top-nav-actions">
-          <button id="edit-meta-btn" class="meta-edit-btn" type="button">✎ 編輯基本資訊</button>
-          <button id="backup-btn" class="nav-btn" type="button">⇅ 備份行程</button>
-        </div>
-      </div>
-      <div class="trip-meta-grid" aria-label="航班、租車與住宿摘要">
-        <div class="meta-card">
-          <span class="meta-label">✈ 航班資訊</span>
-          <span id="meta-flight" class="meta-value"></span>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">🚗 租車／取還車</span>
-          <span id="meta-car" class="meta-value"></span>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">🏠 住宿資訊</span>
-          <span id="meta-hotel" class="meta-value"></span>
+        <div class="hero-actions">
+          <button id="edit-trip-btn" class="zine-btn" type="button">✎ 設定基本旅遊資訊</button>
+          <button id="backup-btn" class="zine-btn primary" type="button">⇄ 下載／分享給旅伴</button>
         </div>
       </div>
+      <div class="trip-quick-summary">
+        <span id="quick-dest" class="trip-quick-pill">📍 東京 / 北海道 / 旭川</span>
+        <span id="quick-dates" class="trip-quick-pill">📆 可自由設定日期</span>
+      </div>
+      <details id="trip-drawer" class="trip-drawer">
+        <summary>展開／收合航班、住宿與其他旅遊資訊</summary>
+        <div class="trip-meta-grid">
+          <div class="meta-card">
+            <span class="meta-label">📍 旅遊地點</span>
+            <span id="trip-dest" class="meta-value">東京 / 北海道 / 旭川</span>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">📆 旅遊日期</span>
+            <span id="trip-dates" class="meta-value">可自由設定</span>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">✈️ 航班資訊</span>
+            <span id="trip-flight" class="meta-value">點擊上方「設定基本旅遊資訊」填寫</span>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">🏨 住宿資訊</span>
+            <span id="trip-hotel" class="meta-value">點擊上方「設定基本旅遊資訊」填寫</span>
+          </div>
+        </div>
+        <div class="meta-card" style="margin-top:10px;">
+          <span class="meta-label">📝 其他旅遊資訊</span>
+          <span id="trip-note" class="meta-value">冬季保暖、雪地駕車注意安全</span>
+        </div>
+      </details>
     </header>
 
-    <section class="day-controls" aria-label="行程天數切換">
-      <div class="day-tabs-wrap">
-        <div id="day-tabs" class="day-tabs" role="tablist"></div>
+    <div class="handbook-tabs-wrap">
+      <div class="handbook-tabs" role="tablist" aria-label="旅遊手冊分頁">
+        <button class="hb-tab" type="button" role="tab" data-tab="itinerary" aria-selected="true">📅 每日行程</button>
+        <button class="hb-tab" type="button" role="tab" data-tab="budget" aria-selected="false">💰 旅遊記帳</button>
+        <button class="hb-tab" type="button" role="tab" data-tab="packing" aria-selected="false">🧳 行李準備</button>
       </div>
-    </section>
+    </div>
 
-    <section aria-labelledby="active-day-title">
+    <!-- 1. 每日行程 -->
+    <section id="panel-itinerary" class="tab-panel" role="tabpanel">
+      <div id="day-tabs" class="day-tabs-bar" role="tablist"></div>
       <div class="day-header">
         <div class="day-title-row">
           <h2 id="active-day-title">Day 1</h2>
@@ -785,34 +560,93 @@
           <button id="edit-day-btn" class="zine-btn" type="button">✎ 編輯天數標題</button>
         </div>
       </div>
-
       <div id="timeline" class="timeline"></div>
-
       <div class="day-footer-tools">
-        <button id="delete-day-btn" class="subtle-btn" type="button">刪除這一天</button>
-        <button id="reset-demo-btn" class="subtle-btn" type="button">恢復預設示範行程</button>
+        <button id="delete-day-btn" class="mini-pill-btn danger" type="button">刪除這一天</button>
+        <button id="reset-demo-btn" class="mini-pill-btn" type="button">恢復預設示範行程</button>
       </div>
     </section>
 
-    <footer class="footer">ASAHIKAWA · 小誌版行程表 · 所有排程儲存在目前瀏覽器，並與地點清單共用收藏與自訂地點。</footer>
+    <!-- 2. 旅遊記帳 -->
+    <section id="panel-budget" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-card">
+        <div class="section-head">
+          <h2>💰 旅遊記帳（JPY / TWD）</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label style="font-size:12px;font-weight:700;color:var(--zine-ink-soft);">匯率 1 JPY ≈ <input id="fx-rate" type="number" step="0.001" min="0.01" style="width:74px;padding:4px 6px;border:1px solid var(--zine-line);border-radius:var(--zine-radius);text-align:center;"> TWD</label>
+            <button id="add-expense-btn" class="zine-btn primary" type="button">＋ 新增花費</button>
+          </div>
+        </div>
+        <div class="budget-summary-grid">
+          <div class="budget-stat"><span>總花費（日圓／台幣）</span><strong id="budget-jpy">¥0</strong><small id="budget-twd" style="color:var(--zine-muted);font-weight:700;">NT$0</small></div>
+          <div class="budget-stat"><span>個人分攤合計（依各筆人數）</span><strong id="budget-per-person">¥0</strong><small id="budget-per-person-twd" style="color:var(--zine-muted);font-weight:700;">NT$0</small></div>
+          <div class="budget-stat"><span>已記錄筆數</span><strong id="budget-count">0 筆</strong></div>
+        </div>
+        <div id="payer-summary" class="payer-summary" hidden></div>
+        <div id="budget-breakdown" class="budget-breakdown" hidden></div>
+        <div id="expense-list" class="expense-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. 行李準備 -->
+    <section id="panel-packing" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-card">
+        <div class="section-head">
+          <h2>🧳 行李準備清單</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="reset-pack-btn" class="zine-btn" type="button">↺ 重置勾選</button>
+            <button id="add-pack-btn" class="zine-btn primary" type="button">＋ 新增物品</button>
+          </div>
+        </div>
+        <div class="packing-progress">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--zine-ink);">
+            <span>打包進度</span>
+            <span id="pack-stat">0 / 0</span>
+          </div>
+          <div class="progress-bar-bg"><div id="pack-bar" class="progress-bar-fill" style="width:0%"></div></div>
+        </div>
+        <div id="packing-grid" class="packing-groups"></div>
+      </div>
+    </section>
+
+    <footer class="footer">ASAHIKAWA · 小誌版旅遊手冊 · 所有資料儲存在目前瀏覽器，並支援下載／分享給同行友人一鍵代入。</footer>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- Trip Info Dialog -->
+  <dialog id="trip-dialog">
+    <form id="trip-form" class="dialog-body">
+      <h2>設定基本旅遊資訊</h2>
+      <div class="form-grid">
+        <label class="field">手冊標題 *<input name="title" required maxlength="60"></label>
+        <label class="field">旅遊地點 *<input name="dest" required maxlength="80" placeholder="例如 東京 / 北海道 / 旭川"></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label class="field">出發日期<input name="startDate" type="date"></label>
+          <label class="field">回程日期<input name="endDate" type="date"></label>
+        </div>
+        <label class="field">✈️ 航班資訊（去程／回程）<textarea name="flight" maxlength="300" placeholder="例如 去程：BR189 09:00 松山→羽田&#10;回程：NH062 14:00 旭川→羽田"></textarea></label>
+        <label class="field">🏨 住宿資訊（飯店、Check-in / Check-out）<textarea name="hotel" maxlength="300" placeholder="例如 Grandeur 北之森（Check-in 15:00 / Check-out 10:00）"></textarea></label>
+        <label class="field">📝 其他旅遊資訊 / 備忘<textarea name="note" maxlength="240" placeholder="例如：緊急聯絡電話、保險單號、冬裝提醒"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" data-close-dialog>取消</button><button class="submit" type="submit">儲存</button></div>
+    </form>
+  </dialog>
+
   <!-- Add / Edit Stop Dialog -->
-  <dialog id="stop-dialog" aria-labelledby="stop-dialog-title">
+  <dialog id="stop-dialog">
     <form id="stop-form" class="dialog-body">
       <h2 id="stop-dialog-title">加入行程地點</h2>
-      <p class="dialog-help">可搜尋內建旭川清單，或輸入任何地名（如札幌、富良野、東京）進行全球搜尋／開啟 Google Maps 並貼上連結，不在旭川也能一站排定。</p>
+      <p class="dialog-help">可搜尋內建旭川清單，或輸入任何地名（東京、札幌、富良野…）進行全球搜尋／貼上 Google Maps 連結。</p>
       <div class="picker-filters">
-        <input id="picker-search" type="search" placeholder="搜尋地點、菜系、MapCode，或輸入任何全球地點…" autocomplete="off" aria-label="搜尋地點">
+        <input id="picker-search" type="search" placeholder="搜尋清單、或輸入任何全球地點…" autocomplete="off">
         <button id="picker-global-btn" class="picker-toggle" type="button">🌐 全球搜尋</button>
         <button id="picker-saved-only" class="picker-toggle" type="button" aria-pressed="false">♡ 只看收藏</button>
       </div>
-      <div id="picker-list" class="picker-list" role="listbox" aria-label="可加入的地點"></div>
+      <div id="picker-list" class="picker-list" role="listbox"></div>
       <div class="form-grid">
         <label class="field">地點／活動名稱 *<input name="name" required maxlength="80" autocomplete="off"></label>
-        <label class="field">Google Maps 連結或搜尋關鍵字（跨區地點建議填寫）<input name="mapUrl" maxlength="500" placeholder="可貼上 Google Maps 分享連結、完整地址或地名（留空則依名稱搜尋）" autocomplete="off"></label>
+        <label class="field">Google Maps 連結或搜尋關鍵字<input name="mapUrl" maxlength="500" placeholder="貼上 Google Maps 分享連結或地址（留空依名稱搜尋）" autocomplete="off"></label>
         <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-items:start;">
           <div class="field">
             <span>預計時間（點選設定）</span>
@@ -831,58 +665,141 @@
           </div>
           <label class="field">分類<select name="group"></select></label>
         </div>
-        <label class="field">備註（預約編號、必點菜色、停車提醒）<textarea name="memo" maxlength="300" placeholder="例如 預約 18:00，現場排隊約 20 分鐘"></textarea></label>
+        <label class="field">備註<textarea name="memo" maxlength="300" placeholder="預約編號、必點美食、交通提醒"></textarea></label>
         <input type="hidden" name="placeId">
         <input type="hidden" name="coords">
       </div>
-      <div class="dialog-actions">
-        <button type="button" data-close-dialog>取消</button>
-        <button class="submit" type="submit">儲存到行程</button>
-      </div>
+      <div class="dialog-actions"><button type="button" data-close-dialog>取消</button><button class="submit" type="submit">儲存到行程</button></div>
     </form>
   </dialog>
 
-  <!-- Edit Day Title Dialog -->
-  <dialog id="day-dialog" aria-labelledby="day-dialog-title">
+  <!-- Edit Day Dialog -->
+  <dialog id="day-dialog">
     <form id="day-form" class="dialog-body">
-      <h2 id="day-dialog-title">編輯天數資訊</h2>
+      <h2>編輯天數資訊</h2>
       <div class="form-grid">
-        <label class="field">天數主題 *<input name="title" required maxlength="60" placeholder="例如 抵達旭川＆拉麵初訪" autocomplete="off"></label>
-        <label class="field">日期（選填）<input name="date" maxlength="30" placeholder="例如 12/18 (五)" autocomplete="off"></label>
+        <label class="field">天數主題 *<input name="title" required maxlength="60"></label>
+        <label class="field">日期（選填）<input name="date" maxlength="30" placeholder="例如 12/21 (一)"></label>
       </div>
-      <div class="dialog-actions">
-        <button type="button" data-close-dialog>取消</button>
-        <button class="submit" type="submit">儲存</button>
-      </div>
+      <div class="dialog-actions"><button type="button" data-close-dialog>取消</button><button class="submit" type="submit">儲存</button></div>
     </form>
   </dialog>
 
-  <!-- Edit Trip Meta Dialog -->
-  <dialog id="meta-dialog" aria-labelledby="meta-dialog-title">
-    <form id="meta-form" class="dialog-body">
-      <h2 id="meta-dialog-title">編輯旅程基本資訊</h2>
+  <!-- Flight Dialog -->
+  <dialog id="flight-dialog">
+    <form id="flight-form" class="dialog-body">
+      <h2 id="flight-dialog-title">新增／編輯航班</h2>
       <div class="form-grid">
-        <label class="field">行程總標題 *<input name="tripTitle" required maxlength="60" autocomplete="off"></label>
-        <label class="field">✈ 航班資訊<textarea name="flight" maxlength="200" placeholder="去程／回程班機與起降時間"></textarea></label>
-        <label class="field">🚗 租車／取還車<textarea name="car" maxlength="200" placeholder="租車公司、取還車時間與 MapCode"></textarea></label>
-        <label class="field">🏠 住宿資訊<textarea name="hotel" maxlength="200" placeholder="飯店名稱、入住退房時間、MapCode"></textarea></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label class="field">航段<select name="leg"><option value="去程">去程</option><option value="日本國內線">日本國內線</option><option value="回程">回程</option></select></label>
+          <label class="field">航班代號 *<input name="code" required placeholder="例如 BR189 / NH053"></label>
+        </div>
+        <label class="field">起飛 → 降落機場 *<input name="route" required placeholder="例如 TSA 台北松山 → HND 東京羽田"></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label class="field">日期<input name="date" type="date"></label>
+          <label class="field">起降時間<input name="time" placeholder="例如 09:00 → 12:55"></label>
+        </div>
+        <label class="field">航廈／訂位代號／行李備註<textarea name="note" placeholder="例如 第3航廈、訂位代號 ABC123、托運23kg"></textarea></label>
       </div>
-      <div class="dialog-actions">
-        <button type="button" data-close-dialog>取消</button>
-        <button class="submit" type="submit">儲存資訊</button>
-      </div>
+      <div class="dialog-actions"><button type="button" data-close-dialog>取消</button><button class="submit" type="submit">儲存航班</button></div>
     </form>
   </dialog>
 
-  <!-- Backup Dialog -->
-  <dialog id="backup-dialog" aria-labelledby="backup-dialog-title">
+  <!-- Hotel Dialog -->
+  <dialog id="hotel-dialog">
+    <form id="hotel-form" class="dialog-body">
+      <h2 id="hotel-dialog-title">新增／編輯住宿</h2>
+      <div class="form-grid">
+        <label class="field">飯店／民宿名稱 *<input name="name" required placeholder="例如 Grandeur 北之森"></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label class="field">Check-in 日期時間<input name="checkIn" placeholder="例如 12/21 15:00"></label>
+          <label class="field">Check-out 日期時間<input name="checkOut" placeholder="例如 12/24 11:00"></label>
+        </div>
+        <label class="field">地區 / MapCode / 地址<input name="address" placeholder="例如 旭川市區 · MAPCODE 79 343 751*70"></label>
+        <label class="field">備註（訂房代號、停車資訊）<textarea name="note" placeholder="例如 附免費停車、含早餐"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" data-close-dialog>取消</button><button class="submit" type="submit">儲存住宿</button></div>
+    </form>
+  </dialog>
+
+  <!-- Transport Dialog -->
+  <dialog id="transport-dialog">
+    <form id="transport-form" class="dialog-body">
+      <h2 id="transport-dialog-title">新增／編輯交通資訊</h2>
+      <div class="form-grid">
+        <label class="field">交通方式／票券名稱 *<input name="title" required placeholder="例如 JR 北海道鐵路周遊券 / 租車資訊"></label>
+        <label class="field">詳細說明（取車點、車型、班次、MapCode）<textarea name="detail" required placeholder="例如 日產租車旭川機場店，MAPCODE 389 280 883*51，確認雪胎與雪刷"></textarea></label>
+        <label class="field">相關連結（選填）<input name="url" placeholder="https://..."></label>
+      </div>
+      <div class="dialog-actions"><button type="button" data-close-dialog>取消</button><button class="submit" type="submit">儲存交通</button></div>
+    </form>
+  </dialog>
+
+  <!-- Expense Dialog -->
+  <dialog id="expense-dialog">
+    <form id="expense-form" class="dialog-body">
+      <h2 id="expense-dialog-title">新增旅遊花費</h2>
+      <div class="form-grid">
+        <label class="field">項目名稱 *<input name="title" required placeholder="例如 成吉思汗烤肉 / 滑雪纜車票"></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <label class="field">金額 *<input name="amount" type="number" step="any" min="0" required></label>
+          <label class="field">幣別<select name="currency"><option value="JPY">JPY (¥)</option><option value="TWD">TWD (NT$)</option></select></label>
+          <label class="field">分類<select name="category"><option value="餐飲">餐飲</option><option value="交通">交通</option><option value="住宿">住宿</option><option value="滑雪/票券">滑雪/票券</option><option value="購物">購物</option><option value="其他">其他</option></select></label>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;">
+          <label class="field">分攤人數<input name="splitCount" type="number" min="1" step="1" value="1" required></label>
+          <label class="field">代墊者<input name="payer" maxlength="30" placeholder="例如 我 / 小明 / 公費" autocomplete="off"></label>
+        </div>
+        <div id="split-preview" class="split-preview">每人分攤：¥0（約 NT$0）</div>
+        <label class="field">備註<input name="note" placeholder="例如 刷卡 / 現金 / 備註說明"></label>
+      </div>
+      <div class="dialog-actions"><button type="button" data-close-dialog>取消</button><button id="expense-submit-btn" class="submit" type="submit">加入記帳</button></div>
+    </form>
+  </dialog>
+
+  <!-- Packing Dialog -->
+  <dialog id="pack-dialog">
+    <form id="pack-form" class="dialog-body">
+      <h2>新增行李物品</h2>
+      <div class="form-grid">
+        <label class="field">物品名稱 *<input name="name" required placeholder="例如 護照、雪鏡、暖暖包"></label>
+        <label class="field">分類<select name="category"><option value="證件與金流">證件與金流</option><option value="冬季保暖">冬季保暖</option><option value="滑雪裝備">滑雪裝備</option><option value="3C與藥品">3C與藥品</option></select></label>
+      </div>
+      <div class="dialog-actions"><button type="button" data-close-dialog>取消</button><button class="submit" type="submit">新增物品</button></div>
+    </form>
+  </dialog>
+
+  <!-- Checkin Dialog -->
+  <dialog id="checkin-dialog">
+    <form id="checkin-form" class="dialog-body">
+      <h2>新增打卡地點</h2>
+      <div class="form-grid">
+        <label class="field">打卡地點名稱 *<input name="title" required placeholder="例如 旭山動物園企鵝散步 / 淺草雷門"></label>
+        <label class="field">照片網址（選填）<input name="photoUrl" placeholder="貼上圖片網址，或使用下方選擇手機照片"></label>
+        <label class="field">從手機／電腦選擇照片<input id="checkin-file" type="file" accept="image/*"></label>
+        <label class="field">拍照構圖／打卡筆記<textarea name="note" placeholder="例如 11:00 企鵝散步，建議站轉角處拍照"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" data-close-dialog>取消</button><button class="submit" type="submit">儲存打卡點</button></div>
+    </form>
+  </dialog>
+
+  <!-- Share / Backup Dialog -->
+  <dialog id="backup-dialog">
     <div class="dialog-body">
-      <h2 id="backup-dialog-title">備份與分享行程</h2>
-      <p class="dialog-help">下載成 JSON 檔案即可備份，或傳給旅伴在同一頁面匯入。</p>
-      <div style="display:grid;gap:10px;">
-        <button id="export-itinerary" class="zine-btn primary" type="button">↓ 下載行程備份檔（.json）</button>
-        <button id="import-trigger" class="zine-btn" type="button">↑ 匯入行程檔（覆蓋目前行程）</button>
+      <h2>下載另存 & 分享給同行友人</h2>
+      <p class="dialog-help">可下載檔案、複製一鍵代入網址，或直接複製純文字手冊代碼傳到 LINE 給同行友人代入！</p>
+      <div style="display:grid;gap:9px;">
+        <button id="export-itinerary" class="zine-btn primary" type="button">↓ 下載另存手冊檔（.json）</button>
+        <button id="copy-share-link" class="zine-btn" type="button">🔗 複製「一鍵代入」分享連結</button>
+        <button id="copy-share-code" class="zine-btn" type="button">📋 複製純文字手冊代碼（LINE 貼上用）</button>
+        <button id="import-trigger" class="zine-btn" type="button">↑ 匯入旅伴的 .json 檔案</button>
         <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--zine-line);">
+        <label class="field">📥 貼上旅伴傳來的手冊代碼匯入
+          <textarea id="import-code-input" style="min-height:64px;font-size:12px;" placeholder="貼上以 ASAHIKAWA: 開頭的代碼或完整 JSON 後點下方按鈕…"></textarea>
+        </label>
+        <button id="apply-import-code" class="zine-btn primary" type="button" style="width:100%;margin-top:8px;">套用貼上的手冊代碼</button>
       </div>
       <div class="dialog-actions"><button type="button" data-close-dialog>關閉</button></div>
     </div>
@@ -891,19 +808,17 @@
   <script type="module">
     import { places, mapUrlOverrides } from "./data/places-data.js";
 
-    const STORAGE_KEY = "asahikawa-itinerary-v1";
+    const ITIN_KEY = "asahikawa-itinerary-v1";
+    const HANDBOOK_KEY = "asahikawa-handbook-v1";
     const SHARED_KEYS = { custom: "asahikawa-custom-places", saved: "asahikawa-saved-places" };
     const placeGroups = ["滑雪", "餐廳", "住宿", "交通", "購物", "溫泉休閒", "娛樂", "景點", "自訂行程"];
     const categoryLabels = { "溫泉休閒": "溫泉" };
     const stickerShapes = { "餐廳": "food", "景點": "sight", "滑雪": "snow", "娛樂": "play", "購物": "shop", "溫泉休閒": "onsen", "住宿": "stay", "交通": "move" };
 
     places.forEach((p, idx) => { p.id = `official-${idx}`; p.builtIn = true; });
-
-    function readJson(key, fallback) {
-      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
-    }
-    function escapeHtml(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c])); }
-    function makeMapsUrl(q) { return /^https?:\/\//i.test(q || "") ? q : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q || ""); }
+    const readJson = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
+    const escapeHtml = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    const makeMapsUrl = q => /^https?:\/\//i.test(q || "") ? q : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q || "");
 
     const customPlaces = readJson(SHARED_KEYS.custom, []);
     const savedIds = new Set(Array.isArray(readJson(SHARED_KEYS.saved, [])) ? readJson(SHARED_KEYS.saved, []) : []);
@@ -913,130 +828,156 @@
 
     function makeStopFromName(name, time, memo) {
       const found = placeByName.get(name);
-      return {
-        uid: `s-${Math.random().toString(36).slice(2, 9)}`,
-        placeId: found?.id || "",
-        name: found?.name || name,
-        group: found?.group || "景點",
-        time,
-        memo
-      };
+      return { uid: `s-${Math.random().toString(36).slice(2, 9)}`, placeId: found?.id || "", name: found?.name || name, group: found?.group || "景點", time, memo };
     }
 
     function createDefaultItinerary() {
       return {
-        tripTitle: "旭川冬季自駕行程表",
-        meta: {
-          flight: "去程：抵達旭川機場（AKJ）\n回程：旭川機場出發（出發前 2 小時還車）",
-          car: "日產租車 旭川機場店\nMAPCODE 389 280 883*51（確認雪胎＋雪刷）",
-          hotel: "Grandeur 北之森（旭川市區）\nMAPCODE 79 343 751*70"
-        },
+        tripTitle: "東京・北海道・旭川冬旅手冊",
         days: [
-          {
-            id: "day-1",
-            title: "抵達旭川・取車＆市區拉麵",
-            date: "Day 1",
-            stops: [
-              makeStopFromName("旭川機場", "13:30", "落地領取行李、換上保暖外套"),
-              makeStopFromName("日產租車 旭川機場店", "14:15", "領車核對雪胎、熟悉導航輸入 MapCode"),
-              makeStopFromName("Grandeur 北之森", "15:30", "辦理入住、停好車稍作休息"),
-              makeStopFromName("らーめんや天金 四条店", "18:00", "第一晚先吃經典旭川醬油拉麵暖胃")
-            ]
-          },
-          {
-            id: "day-2",
-            title: "神居滑雪＆滑後泡湯吃烤羊",
-            date: "Day 2",
-            stops: [
-              makeStopFromName("神居滑雪場", "08:30", "出發前先確認首頁即時天氣與雪況"),
-              makeStopFromName("杜のSPA神楽", "16:30", "滑雪結束順路回神樂區泡湯放鬆"),
-              makeStopFromName("成吉思汗 大黒屋 五丁目店", "19:00", "人氣成吉思汗烤羊肉，建議提早領號碼牌")
-            ]
-          },
-          {
-            id: "day-3",
-            title: "旭山動物園・湯咖哩＆採買",
-            date: "Day 3",
-            stops: [
-              makeStopFromName("旭山動物園", "10:00", "留意冬季企鵝散步時段，穿防滑鞋"),
-              makeStopFromName("奥芝商店 旭川亭", "13:30", "古民家蝦味湯咖哩午餐"),
-              makeStopFromName("Workman Plus 旭川豊岡店", "15:30", "補齊保暖手套、防滑鞋或戶外配件"),
-              makeStopFromName("回転寿しトリトン 旭神店", "18:30", "北海道人氣迴轉壽司晚餐")
-            ]
-          },
-          {
-            id: "day-4",
-            title: "比布滑雪＆老店居酒屋收尾",
-            date: "Day 4",
-            stops: [
-              makeStopFromName("比布滑雪場", "09:00", "寬敞平緩雪道，輕鬆練功"),
-              makeStopFromName("旭川高砂台 万葉の湯", "16:00", "泡湯舒緩肌肉"),
-              makeStopFromName("独酌 三四郎", "19:00", "旭川老字號居酒屋，品嚐清酒與烤物")
-            ]
-          }
+          { id: "day-1", title: "抵達北海道・取車＆旭川拉麵", date: "Day 1", stops: [makeStopFromName("旭川機場", "13:30", "落地領取行李、換上保暖外套"), makeStopFromName("日產租車 旭川機場店", "14:15", "領車核對雪胎與雪刷"), makeStopFromName("Grandeur 北之森", "15:30", "辦理入住"), makeStopFromName("らーめんや天金 四条店", "18:00", "經典旭川醬油拉麵")] },
+          { id: "day-2", title: "神居滑雪＆滑後泡湯吃烤羊", date: "Day 2", stops: [makeStopFromName("神居滑雪場", "08:30", "確認即時天氣與雪況"), makeStopFromName("杜のSPA神楽", "16:30", "滑雪結束泡湯放鬆"), makeStopFromName("成吉思汗 大黒屋 五丁目店", "19:00", "建議提早領號碼牌")] },
+          { id: "day-3", title: "旭山動物園・湯咖哩＆採買", date: "Day 3", stops: [makeStopFromName("旭山動物園", "10:00", "留意企鵝散步時段"), makeStopFromName("奥芝商店 旭川亭", "13:30", "蝦味湯咖哩午餐"), makeStopFromName("回転寿しトリトン 旭神店", "18:30", "人氣迴轉壽司")] }
         ]
       };
     }
 
-    let itinerary = readJson(STORAGE_KEY, null);
-    if (!itinerary || !Array.isArray(itinerary.days) || !itinerary.days.length) {
-      itinerary = createDefaultItinerary();
+    function createDefaultHandbook() {
+      return {
+        trip: { title: "東京・北海道・旭川冬旅手冊", dest: "東京 / 北海道 / 旭川", startDate: "", endDate: "", flight: "", hotel: "", note: "冬季保暖、雪地駕車注意安全" },
+        fxRate: 0.215,
+        expenses: [
+          { id: "e1", title: "範例：成吉思汗烤羊肉晚餐", amount: 6800, currency: "JPY", category: "餐飲", splitCount: 2, payer: "我", note: "現金/刷卡" }
+        ],
+        packing: [
+          { id: "p1", name: "護照（效期 6 個月以上）", category: "證件與金流", done: true },
+          { id: "p2", name: "台灣駕照正本 ＋ 日文譯本", category: "證件與金流", done: false },
+          { id: "p3", name: "日圓現金 & 海外回饋信用卡", category: "證件與金流", done: false },
+          { id: "p4", name: "發熱衣、刷毛中層、防風防水外套", category: "冬季保暖", done: false },
+          { id: "p5", name: "防水防滑雪靴、毛帽、圍巾", category: "冬季保暖", done: false },
+          { id: "p6", name: "雪鏡、防水手套、護具", category: "滑雪裝備", done: false },
+          { id: "p7", name: "行動電源（低溫耗電快）、轉接頭", category: "3C與藥品", done: false },
+          { id: "p8", name: "個人常備藥、護唇膏、乳液", category: "3C與藥品", done: false }
+        ]
+      };
     }
-    let activeDayIndex = 0;
-    let editingStopUid = null;
-    let pickerSavedOnly = false;
 
-    const tripTitleEl = document.querySelector("#trip-title");
-    const metaFlightEl = document.querySelector("#meta-flight");
-    const metaCarEl = document.querySelector("#meta-car");
-    const metaHotelEl = document.querySelector("#meta-hotel");
-    const dayTabsEl = document.querySelector("#day-tabs");
-    const activeDayTitleEl = document.querySelector("#active-day-title");
-    const activeDayDateEl = document.querySelector("#active-day-date");
-    const timelineEl = document.querySelector("#timeline");
-    const routeBtn = document.querySelector("#route-btn");
+    let itinerary = readJson(ITIN_KEY, null);
+    if (!itinerary || !Array.isArray(itinerary.days) || !itinerary.days.length) itinerary = createDefaultItinerary();
+    let handbook = readJson(HANDBOOK_KEY, null);
+    if (!handbook || !handbook.trip) handbook = createDefaultHandbook();
+
+    const saveItinerary = () => localStorage.setItem(ITIN_KEY, JSON.stringify(itinerary));
+    const cleanHandbookPayload = () => ({
+      trip: handbook.trip,
+      fxRate: Number(handbook.fxRate) || 0.215,
+      expenses: Array.isArray(handbook.expenses) ? handbook.expenses : [],
+      packing: Array.isArray(handbook.packing) ? handbook.packing : []
+    });
+    const saveHandbook = () => localStorage.setItem(HANDBOOK_KEY, JSON.stringify(cleanHandbookPayload()));
+
+    function applyImportedData(data) {
+      if (!data || (!data.itinerary && !data.handbook && !Array.isArray(data.days))) return false;
+      if (data.itinerary?.days) itinerary = data.itinerary;
+      else if (Array.isArray(data.days)) itinerary = data;
+      if (data.handbook?.trip) handbook = data.handbook;
+      saveItinerary(); saveHandbook(); activeDayIndex = 0;
+      renderTripHeader(); renderDayTabs(); renderActiveDay(); renderBudget(); renderPacking();
+      return true;
+    }
+
+    /* Check if opened via #share=... link from companion */
+    (function checkSharedHash() {
+      if (!location.hash.startsWith("#share=")) return;
+      try {
+        const b64 = decodeURIComponent(location.hash.slice(7));
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const data = JSON.parse(jsonStr);
+        if (confirm("偵測到旅伴分享的旅遊手冊資料，是否立即匯入並覆蓋目前手冊？") && applyImportedData(data)) {
+          history.replaceState(null, "", location.pathname + location.search);
+          setTimeout(() => announce("已成功代入旅伴的旅遊手冊！"), 300);
+        }
+      } catch {}
+    })();
+
+    /* Collapse trip details by default on mobile so Day 1 is immediately visible */
+    const tripDrawer = document.querySelector("#trip-drawer");
+    if (window.matchMedia("(min-width: 641px)").matches) tripDrawer.open = true;
+
     const toastEl = document.querySelector("#toast");
-
-    const stopDialog = document.querySelector("#stop-dialog");
-    const stopForm = document.querySelector("#stop-form");
-    const pickerSearch = document.querySelector("#picker-search");
-    const pickerGlobalBtn = document.querySelector("#picker-global-btn");
-    const pickerSavedBtn = document.querySelector("#picker-saved-only");
-    const pickerList = document.querySelector("#picker-list");
-    const dayDialog = document.querySelector("#day-dialog");
-    const dayForm = document.querySelector("#day-form");
-    const metaDialog = document.querySelector("#meta-dialog");
-    const metaForm = document.querySelector("#meta-form");
-    const backupDialog = document.querySelector("#backup-dialog");
-    const importFile = document.querySelector("#import-file");
-
-    function saveItinerary() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(itinerary));
-    }
-
     function announce(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(announce.timer);
-      announce.timer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+      announce.timer = setTimeout(() => toastEl.classList.remove("show"), 2000);
     }
 
-    function resolvePlace(stop) {
-      return (stop.placeId && placeById.get(stop.placeId)) || placeByName.get(stop.name) || null;
+    /* Section Tabs */
+    const tabBtns = document.querySelectorAll(".hb-tab");
+    const tabPanels = {
+      itinerary: document.querySelector("#panel-itinerary"),
+      budget: document.querySelector("#panel-budget"),
+      packing: document.querySelector("#panel-packing")
+    };
+    tabBtns.forEach(btn => btn.addEventListener("click", () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+      Object.entries(tabPanels).forEach(([k, el]) => { el.hidden = k !== target; });
+    }));
+
+    /* Trip Header */
+    function renderTripHeader() {
+      const t = handbook.trip;
+      document.querySelector("#trip-title").textContent = t.title || "東京・北海道・旭川冬旅手冊";
+      document.querySelector("#trip-dest").textContent = t.dest || "東京 / 北海道 / 旭川";
+      let dateText = "可自由設定日期";
+      if (t.startDate && t.endDate) {
+        const diff = Math.round((new Date(t.endDate) - new Date(t.startDate)) / 86400000) + 1;
+        dateText = `${t.startDate} ～ ${t.endDate}${diff > 0 ? `（共 ${diff} 天）` : ""}`;
+      } else if (t.startDate) {
+        dateText = `${t.startDate} 出發`;
+      }
+      document.querySelector("#trip-dates").textContent = dateText;
+      document.querySelector("#quick-dest").textContent = `📍 ${t.dest || "東京 / 北海道 / 旭川"}`;
+      document.querySelector("#quick-dates").textContent = `📆 ${dateText}`;
+      document.querySelector("#trip-flight").textContent = t.flight || "點擊上方「設定基本旅遊資訊」填寫";
+      document.querySelector("#trip-hotel").textContent = t.hotel || "點擊上方「設定基本旅遊資訊」填寫";
+      document.querySelector("#trip-note").textContent = t.note || "祝旅途愉快！";
     }
 
+    const tripDialog = document.querySelector("#trip-dialog"), tripForm = document.querySelector("#trip-form");
+    document.querySelector("#edit-trip-btn").addEventListener("click", () => {
+      const t = handbook.trip;
+      tripForm.elements.title.value = t.title || ""; tripForm.elements.dest.value = t.dest || "";
+      tripForm.elements.startDate.value = t.startDate || ""; tripForm.elements.endDate.value = t.endDate || "";
+      tripForm.elements.flight.value = t.flight || ""; tripForm.elements.hotel.value = t.hotel || "";
+      tripForm.elements.note.value = t.note || ""; tripDialog.showModal();
+    });
+    tripForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const f = tripForm.elements;
+      handbook.trip = { title: f.title.value.trim(), dest: f.dest.value.trim(), startDate: f.startDate.value, endDate: f.endDate.value, flight: f.flight.value.trim(), hotel: f.hotel.value.trim(), note: f.note.value.trim() };
+      saveHandbook(); tripDialog.close(); renderTripHeader(); announce("已更新旅遊基本資訊");
+    });
+
+    /* ================= 1. Itinerary ================= */
+    let activeDayIndex = 0, editingStopUid = null, pickerSavedOnly = false, globalResults = [], globalLoading = false, globalSearchedQuery = "";
+    const dayTabsEl = document.querySelector("#day-tabs"), activeDayTitleEl = document.querySelector("#active-day-title"), activeDayDateEl = document.querySelector("#active-day-date");
+    const timelineEl = document.querySelector("#timeline"), routeBtn = document.querySelector("#route-btn");
+    const stopDialog = document.querySelector("#stop-dialog"), stopForm = document.querySelector("#stop-form");
+    const pickerSearch = document.querySelector("#picker-search"), pickerGlobalBtn = document.querySelector("#picker-global-btn"), pickerSavedBtn = document.querySelector("#picker-saved-only"), pickerList = document.querySelector("#picker-list");
+    const dayDialog = document.querySelector("#day-dialog"), dayForm = document.querySelector("#day-form");
+
+    const resolvePlace = stop => (stop.placeId && placeById.get(stop.placeId)) || placeByName.get(stop.name) || null;
     function extractQueryFromMapsUrl(url, fallbackName) {
       if (!url) return fallbackName;
       if (!/^https?:\/\//i.test(url)) return url;
-      const coordMatch = url.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
-      if (coordMatch) return `${coordMatch[1]},${coordMatch[2]}`;
-      const placeMatch = url.match(/\/maps\/place\/([^/@?]+)/);
-      if (placeMatch) {
-        try { return decodeURIComponent(placeMatch[1].replace(/\+/g, " ")); } catch {}
-      }
+      const cm = url.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+      if (cm) return `${cm[1]},${cm[2]}`;
+      const pm = url.match(/\/maps\/place\/([^/@?]+)/);
+      if (pm) { try { return decodeURIComponent(pm[1].replace(/\+/g, " ")); } catch {} }
       return fallbackName;
     }
-
     function buildDayRouteUrl(stops) {
       const queries = stops.map(s => {
         if (Array.isArray(s.coords) && s.coords.length === 2) return `${s.coords[0]},${s.coords[1]}`;
@@ -1046,75 +987,31 @@
         return p ? `${s.name}, Asahikawa, Hokkaido` : s.name;
       }).filter(Boolean);
       if (queries.length < 2) return queries.length === 1 ? makeMapsUrl(queries[0]) : "#";
-      const origin = encodeURIComponent(queries[0]);
-      const destination = encodeURIComponent(queries[queries.length - 1]);
-      const waypoints = queries.slice(1, -1).map(q => encodeURIComponent(q)).join("|");
-      return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}${waypoints ? `&waypoints=${waypoints}` : ""}&travelmode=driving`;
-    }
-
-    function renderMeta() {
-      tripTitleEl.textContent = itinerary.tripTitle || "旭川冬季自駕行程表";
-      metaFlightEl.textContent = itinerary.meta?.flight || "點擊「編輯基本資訊」填入班機";
-      metaCarEl.textContent = itinerary.meta?.car || "點擊「編輯基本資訊」填入租車資訊";
-      metaHotelEl.textContent = itinerary.meta?.hotel || "點擊「編輯基本資訊」填入住宿資訊";
+      const o = encodeURIComponent(queries[0]), d = encodeURIComponent(queries[queries.length - 1]);
+      const w = queries.slice(1, -1).map(q => encodeURIComponent(q)).join("|");
+      return `https://www.google.com/maps/dir/?api=1&origin=${o}&destination=${d}${w ? `&waypoints=${w}` : ""}&travelmode=driving`;
     }
 
     function renderDayTabs() {
       if (activeDayIndex >= itinerary.days.length) activeDayIndex = Math.max(0, itinerary.days.length - 1);
-      dayTabsEl.innerHTML = itinerary.days.map((d, idx) => `
-        <button class="day-tab" type="button" role="tab" aria-selected="${idx === activeDayIndex}" data-day-idx="${idx}">
-          <span>Day ${idx + 1}</span>
-          <span class="day-tab-count">(${d.stops.length})</span>
-        </button>
-      `).join("") + `<button id="add-day-btn" class="add-day-btn" type="button">＋ 新增一天</button>`;
-
-      dayTabsEl.querySelectorAll("[data-day-idx]").forEach(btn => btn.addEventListener("click", () => {
-        activeDayIndex = Number(btn.dataset.dayIdx);
-        renderDayTabs();
-        renderActiveDay();
-      }));
+      dayTabsEl.innerHTML = itinerary.days.map((d, idx) => `<button class="day-tab" type="button" role="tab" aria-selected="${idx === activeDayIndex}" data-day-idx="${idx}"><span>Day ${idx + 1}</span><span>(${d.stops.length})</span></button>`).join("") + `<button id="add-day-btn" class="add-day-btn" type="button">＋ 新增一天</button>`;
+      dayTabsEl.querySelectorAll("[data-day-idx]").forEach(btn => btn.addEventListener("click", () => { activeDayIndex = Number(btn.dataset.dayIdx); renderDayTabs(); renderActiveDay(); }));
       dayTabsEl.querySelector("#add-day-btn").addEventListener("click", () => {
         const n = itinerary.days.length + 1;
-        itinerary.days.push({ id: `day-${Date.now()}`, title: `第 ${n} 天自由安排`, date: `Day ${n}`, stops: [] });
-        activeDayIndex = itinerary.days.length - 1;
-        saveItinerary();
-        renderDayTabs();
-        renderActiveDay();
-        announce(`已新增 Day ${n}`);
+        itinerary.days.push({ id: `day-${Date.now()}`, title: `第 ${n} 天行程`, date: `Day ${n}`, stops: [] });
+        activeDayIndex = itinerary.days.length - 1; saveItinerary(); renderDayTabs(); renderActiveDay(); announce(`已新增 Day ${n}`);
       });
     }
 
     function renderActiveDay() {
-      const day = itinerary.days[activeDayIndex];
-      if (!day) return;
+      const day = itinerary.days[activeDayIndex]; if (!day) return;
       activeDayTitleEl.textContent = `Day ${activeDayIndex + 1} · ${day.title}`;
-      if (day.date && day.date !== `Day ${activeDayIndex + 1}`) {
-        activeDayDateEl.textContent = day.date;
-        activeDayDateEl.hidden = false;
-      } else {
-        activeDayDateEl.hidden = true;
-      }
-
-      if (day.stops.length) {
-        routeBtn.href = buildDayRouteUrl(day.stops);
-        routeBtn.setAttribute("aria-disabled", "false");
-      } else {
-        routeBtn.href = "#";
-        routeBtn.setAttribute("aria-disabled", "true");
-      }
-
-      if (!day.stops.length) {
-        timelineEl.innerHTML = `<div class="empty-day">這一天還沒有安排地點。點擊上方「＋ 加入行程地點」，直接從 125 個清單挑選加入吧！</div>`;
-        return;
-      }
-
+      if (day.date && day.date !== `Day ${activeDayIndex + 1}`) { activeDayDateEl.textContent = day.date; activeDayDateEl.hidden = false; } else { activeDayDateEl.hidden = true; }
+      if (day.stops.length) { routeBtn.href = buildDayRouteUrl(day.stops); routeBtn.setAttribute("aria-disabled", "false"); } else { routeBtn.href = "#"; routeBtn.setAttribute("aria-disabled", "true"); }
+      if (!day.stops.length) { timelineEl.innerHTML = `<div class="empty-day">這一天還沒有安排地點。點擊上方「＋ 加入行程地點」，可搜尋旭川清單或全球任一地點！</div>`; return; }
       timelineEl.innerHTML = day.stops.map((stop, idx) => {
-        const p = resolvePlace(stop);
-        const group = stop.group || p?.group || "景點";
-        const shape = stickerShapes[group] || "sight";
-        const code = p?.code || "";
-        const rating = p?.rating || "";
-        const tabelog = p?.tabelog || "";
+        const p = resolvePlace(stop), group = stop.group || p?.group || "景點", shape = stickerShapes[group] || "sight";
+        const code = p?.code || "", rating = p?.rating || "", tabelog = p?.tabelog || "";
         const rawMapTarget = stop.mapUrl || (p && mapUrlOverrides[p.name]) || p?.map || (p ? `${stop.name}, Asahikawa, Hokkaido` : stop.name);
         const mapUrl = escapeHtml(makeMapsUrl(rawMapTarget));
         const nextStop = day.stops[idx + 1];
@@ -1124,390 +1021,312 @@
           const np = resolvePlace(nextStop);
           const nextQ = Array.isArray(nextStop.coords) && nextStop.coords.length === 2 ? `${nextStop.coords[0]},${nextStop.coords[1]}` : (nextStop.mapUrl ? extractQueryFromMapsUrl(nextStop.mapUrl, nextStop.name) : (np?.map && !/^https?:\/\//i.test(np.map) ? np.map : (np ? `${nextStop.name}, Asahikawa, Hokkaido` : nextStop.name)));
           const legDirUrl = escapeHtml(`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(curQ)}&destination=${encodeURIComponent(nextQ)}&travelmode=driving`);
-          legHtml = `
-          <div class="timeline-leg">
-            <div class="timeline-leg-line" aria-hidden="true"><span class="timeline-leg-dot">↓</span></div>
-            <div class="timeline-leg-info">
-              <span>前往第 ${idx + 2} 站：<strong>${escapeHtml(nextStop.name)}</strong></span>
-              <a class="timeline-leg-link" href="${legDirUrl}" target="_blank" rel="noopener noreferrer">🚗 查看此段車程路線 ↗</a>
-            </div>
-          </div>`;
+          legHtml = `<div class="timeline-leg"><div class="timeline-leg-line" aria-hidden="true"><span class="timeline-leg-dot">↓</span></div><div class="timeline-leg-info"><span>前往第 ${idx + 2} 站：<strong>${escapeHtml(nextStop.name)}</strong></span><a class="timeline-leg-link" href="${legDirUrl}" target="_blank" rel="noopener noreferrer">🚗 查看此段車程路線 ↗</a></div></div>`;
         }
         return `
         <article class="stop-card sticker-${shape}">
-          <div class="stop-time-col">
-            <span class="stop-index">${idx + 1}</span>
-            <span class="stop-time">${escapeHtml(stop.time || "彈性")}</span>
-            <span class="stop-group-pill">${escapeHtml(categoryLabels[group] || group)}</span>
-          </div>
+          <div class="stop-time-col"><span class="stop-index">${idx + 1}</span><span class="stop-time">${escapeHtml(stop.time || "彈性")}</span><span class="stop-group-pill">${escapeHtml(categoryLabels[group] || group)}</span></div>
           <div class="stop-body">
-            <div class="stop-head">
-              <h3 class="stop-title">${escapeHtml(stop.name)}</h3>
-              <div class="stop-reorder">
-                <button class="mini-btn" type="button" data-move="${stop.uid}" data-dir="-1" ${idx === 0 ? "disabled" : ""} aria-label="往上移動" title="往上移動">↑</button>
-                <button class="mini-btn" type="button" data-move="${stop.uid}" data-dir="1" ${idx === day.stops.length - 1 ? "disabled" : ""} aria-label="往下移動" title="往下移動">↓</button>
-              </div>
-            </div>
+            <div class="stop-head"><h3 class="stop-title">${escapeHtml(stop.name)}</h3><div class="stop-reorder"><button class="mini-btn" type="button" data-move="${stop.uid}" data-dir="-1" ${idx === 0 ? "disabled" : ""}>↑</button><button class="mini-btn" type="button" data-move="${stop.uid}" data-dir="1" ${idx === day.stops.length - 1 ? "disabled" : ""}>↓</button></div></div>
             ${stop.memo ? `<p class="stop-memo">${escapeHtml(stop.memo)}</p>` : ""}
             ${p?.intro ? `<p class="stop-intro">${escapeHtml(p.intro)}</p>` : ""}
-            <div class="stop-meta-row">
-              <span class="stop-code">${code ? `MAPCODE ${escapeHtml(code)}` : "無 MapCode"}</span>
-              ${code ? `<button class="copy-btn" type="button" data-copy="${escapeHtml(code)}">複製</button>` : ""}
-              ${rating ? `<a class="rating-link" href="${escapeHtml(tabelog)}" target="_blank" rel="noopener noreferrer">★ 食べログ ${escapeHtml(rating)} ↗</a>` : ""}
-            </div>
-            <div class="stop-actions">
-              <a class="map-btn" href="${mapUrl}" target="_blank" rel="noopener noreferrer">↗ Google Maps 導航</a>
-              <button class="mini-btn" type="button" data-edit-stop="${stop.uid}" style="min-height:42px;padding:0 12px;">編輯</button>
-              <button class="mini-btn" type="button" data-del-stop="${stop.uid}" style="min-height:42px;padding:0 12px;">移除</button>
-            </div>
+            <div class="stop-meta-row"><span class="stop-code">${code ? `MAPCODE ${escapeHtml(code)}` : "自訂／跨區地點"}</span>${code ? `<button class="copy-btn" type="button" data-copy="${escapeHtml(code)}">複製</button>` : ""}${rating ? `<a class="rating-link" href="${escapeHtml(tabelog)}" target="_blank" rel="noopener noreferrer">★ 食べログ ${escapeHtml(rating)} ↗</a>` : ""}</div>
+            <div class="stop-actions"><a class="map-btn" href="${mapUrl}" target="_blank" rel="noopener noreferrer">↗ Google Maps 導航</a><button class="mini-btn" type="button" data-edit-stop="${stop.uid}" style="min-height:42px;padding:0 12px;">編輯</button><button class="mini-btn" type="button" data-del-stop="${stop.uid}" style="min-height:42px;padding:0 12px;">移除</button></div>
           </div>
         </article>${legHtml}`;
       }).join("");
-
-      timelineEl.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(btn.dataset.copy); } catch {}
-        announce("MapCode 已複製");
+      timelineEl.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(b.dataset.copy); } catch {} announce("MapCode 已複製"); }));
+      timelineEl.querySelectorAll("[data-move]").forEach(b => b.addEventListener("click", () => {
+        const i = day.stops.findIndex(s => s.uid === b.dataset.move), n = i + Number(b.dataset.dir);
+        if (i < 0 || n < 0 || n >= day.stops.length) return;
+        [day.stops[i], day.stops[n]] = [day.stops[n], day.stops[i]]; saveItinerary(); renderActiveDay();
       }));
-      timelineEl.querySelectorAll("[data-move]").forEach(btn => btn.addEventListener("click", () => {
-        const idx = day.stops.findIndex(s => s.uid === btn.dataset.move);
-        const next = idx + Number(btn.dataset.dir);
-        if (idx < 0 || next < 0 || next >= day.stops.length) return;
-        [day.stops[idx], day.stops[next]] = [day.stops[next], day.stops[idx]];
-        saveItinerary();
-        renderActiveDay();
-      }));
-      timelineEl.querySelectorAll("[data-edit-stop]").forEach(btn => btn.addEventListener("click", () => openStopDialog(btn.dataset.editStop)));
-      timelineEl.querySelectorAll("[data-del-stop]").forEach(btn => btn.addEventListener("click", () => {
-        day.stops = day.stops.filter(s => s.uid !== btn.dataset.delStop);
-        saveItinerary();
-        renderDayTabs();
-        renderActiveDay();
-        announce("已從本日行程移除");
-      }));
-    }
-
-    let globalResults = [];
-    let globalLoading = false;
-    let globalSearchedQuery = "";
-
-    function renderPickerList() {
-      const rawQ = pickerSearch.value.trim();
-      const q = rawQ.toLocaleLowerCase();
-      const filtered = allPlaces.filter(p => {
-        if (pickerSavedOnly && !savedIds.has(p.id)) return false;
-        if (!q) return true;
-        return [p.name, p.group, p.cuisine || "", p.code || ""].join(" ").toLocaleLowerCase().includes(q);
-      }).slice(0, 40);
-
-      let html = "";
-      if (rawQ) {
-        const gmUrl = escapeHtml(makeMapsUrl(rawQ));
-        html += `
-          <div class="picker-global-bar">
-            <button id="picker-run-global" class="picker-global-btn primary" type="button">${globalLoading ? "搜尋中…" : `🌐 全球搜尋「${escapeHtml(rawQ)}」`}</button>
-            <a class="picker-global-btn" href="${gmUrl}" target="_blank" rel="noopener noreferrer">↗ Google Maps 搜尋</a>
-            <button id="picker-use-raw" class="picker-global-btn" type="button">＋ 直接填入「${escapeHtml(rawQ)}」</button>
-          </div>`;
-      }
-
-      if (globalResults.length && globalSearchedQuery === rawQ) {
-        html += `<div class="picker-section-label">🌐 全球地點搜尋結果（點擊帶入）</div>`;
-        html += globalResults.map((item, idx) => `
-          <button class="picker-item" type="button" data-global-idx="${idx}">
-            <div>
-              <strong>${escapeHtml(item.shortName)}</strong>
-              <span>${escapeHtml(item.displayName)}</span>
-            </div>
-            <span style="font-size:12px;font-weight:800;color:#2e5553;">選擇</span>
-          </button>
-        `).join("");
-      }
-
-      if (filtered.length) {
-        if (rawQ) html += `<div class="picker-section-label">📍 旭川內建清單</div>`;
-        html += filtered.map(p => `
-          <button class="picker-item" type="button" data-pick-id="${p.id}">
-            <div>
-              <strong>${escapeHtml(p.name)}${savedIds.has(p.id) ? " ♥" : ""}</strong>
-              <span>${escapeHtml(categoryLabels[p.group] || p.group)}${p.code ? ` · ${escapeHtml(p.code)}` : ""}${p.rating ? ` · ★ ${escapeHtml(p.rating)}` : ""}</span>
-            </div>
-            <span style="font-size:12px;font-weight:800;color:#2e5553;">選擇</span>
-          </button>
-        `).join("");
-      } else if (!globalResults.length) {
-        html += `<div style="padding:14px;font-size:12px;color:#62766d;text-align:center;">旭川清單無符合項目，可點上方「🌐 全球搜尋」或「↗ Google Maps 搜尋」直接加入任何地點。</div>`;
-      }
-
-      pickerList.innerHTML = html;
-
-      pickerList.querySelector("#picker-run-global")?.addEventListener("click", () => searchGlobalPlaces(rawQ));
-      pickerList.querySelector("#picker-use-raw")?.addEventListener("click", () => {
-        stopForm.elements.name.value = rawQ;
-        stopForm.elements.mapUrl.value = rawQ;
-        stopForm.elements.placeId.value = "";
-        stopForm.elements.coords.value = "";
-        stopForm.elements.group.value = "自訂行程";
-        stopForm.elements.timeHour.focus();
-      });
-
-      pickerList.querySelectorAll("[data-global-idx]").forEach(btn => btn.addEventListener("click", () => {
-        const item = globalResults[Number(btn.dataset.globalIdx)];
-        if (!item) return;
-        stopForm.elements.name.value = item.shortName;
-        stopForm.elements.mapUrl.value = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.shortName} ${item.lat},${item.lon}`)}`;
-        stopForm.elements.placeId.value = "";
-        stopForm.elements.coords.value = JSON.stringify([item.lat, item.lon]);
-        stopForm.elements.group.value = "自訂行程";
-        pickerList.querySelectorAll(".picker-item").forEach(el => el.setAttribute("aria-selected", String(el === btn)));
-        stopForm.elements.timeHour.focus();
-      }));
-
-      pickerList.querySelectorAll("[data-pick-id]").forEach(btn => btn.addEventListener("click", () => {
-        const p = placeById.get(btn.dataset.pickId);
-        if (!p) return;
-        stopForm.elements.name.value = p.name;
-        stopForm.elements.group.value = p.group;
-        stopForm.elements.placeId.value = p.id;
-        stopForm.elements.mapUrl.value = (p && mapUrlOverrides[p.name]) || p.map || "";
-        stopForm.elements.coords.value = p.coords ? JSON.stringify(p.coords) : "";
-        pickerList.querySelectorAll(".picker-item").forEach(el => el.setAttribute("aria-selected", String(el === btn)));
-        stopForm.elements.timeHour.focus();
-      }));
+      timelineEl.querySelectorAll("[data-edit-stop]").forEach(b => b.addEventListener("click", () => openStopDialog(b.dataset.editStop)));
+      timelineEl.querySelectorAll("[data-del-stop]").forEach(b => b.addEventListener("click", () => { day.stops = day.stops.filter(s => s.uid !== b.dataset.delStop); saveItinerary(); renderDayTabs(); renderActiveDay(); announce("已移除行程"); }));
     }
 
     function initTimeSelectors(value) {
-      const hourSel = stopForm.elements.timeHour;
-      const minSel = stopForm.elements.timeMinute;
-      hourSel.innerHTML = `<option value="">彈性</option>` + Array.from({ length: 24 }, (_, h) => {
-        const hh = String(h).padStart(2, "0");
-        return `<option value="${hh}">${hh} 時</option>`;
-      }).join("");
+      const hourSel = stopForm.elements.timeHour, minSel = stopForm.elements.timeMinute;
+      hourSel.innerHTML = `<option value="">彈性</option>` + Array.from({ length: 24 }, (_, h) => { const hh = String(h).padStart(2, "0"); return `<option value="${hh}">${hh} 時</option>`; }).join("");
       const mins = ["00", "05", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55"];
       const match = String(value || "").trim().match(/^(\d{1,2}):(\d{2})$/);
-      const parsedH = match ? match[1].padStart(2, "0") : "";
-      const parsedM = match ? match[2].padStart(2, "0") : "00";
-      if (parsedM && !mins.includes(parsedM)) mins.push(parsedM);
-      mins.sort();
+      const parsedH = match ? match[1].padStart(2, "0") : "", parsedM = match ? match[2].padStart(2, "0") : "00";
+      if (parsedM && !mins.includes(parsedM)) mins.push(parsedM); mins.sort();
       minSel.innerHTML = mins.map(m => `<option value="${m}">${m} 分</option>`).join("");
-      hourSel.value = parsedH;
-      minSel.value = parsedH ? parsedM : "00";
-      minSel.disabled = !hourSel.value;
+      hourSel.value = parsedH; minSel.value = parsedH ? parsedM : "00"; minSel.disabled = !hourSel.value;
     }
+    stopForm.elements.timeHour.addEventListener("change", () => { stopForm.elements.timeMinute.disabled = !stopForm.elements.timeHour.value; });
+    stopForm.querySelectorAll("[data-time-preset]").forEach(b => b.addEventListener("click", () => initTimeSelectors(b.dataset.timePreset)));
 
-    stopForm.elements.timeHour.addEventListener("change", () => {
-      stopForm.elements.timeMinute.disabled = !stopForm.elements.timeHour.value;
-    });
-    stopForm.querySelectorAll("[data-time-preset]").forEach(btn => btn.addEventListener("click", () => {
-      initTimeSelectors(btn.dataset.timePreset);
-    }));
-
+    function renderPickerList() {
+      const rawQ = pickerSearch.value.trim(), q = rawQ.toLocaleLowerCase();
+      const filtered = allPlaces.filter(p => (!pickerSavedOnly || savedIds.has(p.id)) && (!q || [p.name, p.group, p.cuisine || "", p.code || ""].join(" ").toLocaleLowerCase().includes(q))).slice(0, 40);
+      let html = "";
+      if (rawQ) html += `<div class="picker-global-bar"><button id="picker-run-global" class="picker-global-btn primary" type="button">${globalLoading ? "搜尋中…" : `🌐 全球搜尋「${escapeHtml(rawQ)}」`}</button><a class="picker-global-btn" href="${escapeHtml(makeMapsUrl(rawQ))}" target="_blank" rel="noopener noreferrer">↗ Google Maps 搜尋</a><button id="picker-use-raw" class="picker-global-btn" type="button">＋ 直接填入「${escapeHtml(rawQ)}」</button></div>`;
+      if (globalResults.length && globalSearchedQuery === rawQ) html += `<div class="picker-section-label">🌐 全球地點搜尋結果</div>` + globalResults.map((item, idx) => `<button class="picker-item" type="button" data-global-idx="${idx}"><div><strong>${escapeHtml(item.shortName)}</strong><span>${escapeHtml(item.displayName)}</span></div><span style="font-size:12px;font-weight:800;color:var(--zine-accent);">選擇</span></button>`).join("");
+      if (filtered.length) {
+        if (rawQ) html += `<div class="picker-section-label">📍 旭川內建清單</div>`;
+        html += filtered.map(p => `<button class="picker-item" type="button" data-pick-id="${p.id}"><div><strong>${escapeHtml(p.name)}${savedIds.has(p.id) ? " ♥" : ""}</strong><span>${escapeHtml(categoryLabels[p.group] || p.group)}${p.code ? ` · ${escapeHtml(p.code)}` : ""}</span></div><span style="font-size:12px;font-weight:800;color:var(--zine-accent);">選擇</span></button>`).join("");
+      } else if (!globalResults.length) html += `<div style="padding:14px;font-size:12px;color:var(--zine-muted);text-align:center;">無符合內建項目，可點上方「🌐 全球搜尋」或「↗ Google Maps 搜尋」加入任何地點。</div>`;
+      pickerList.innerHTML = html;
+      pickerList.querySelector("#picker-run-global")?.addEventListener("click", () => searchGlobalPlaces(rawQ));
+      pickerList.querySelector("#picker-use-raw")?.addEventListener("click", () => { stopForm.elements.name.value = rawQ; stopForm.elements.mapUrl.value = rawQ; stopForm.elements.placeId.value = ""; stopForm.elements.coords.value = ""; stopForm.elements.group.value = "自訂行程"; stopForm.elements.timeHour.focus(); });
+      pickerList.querySelectorAll("[data-global-idx]").forEach(btn => btn.addEventListener("click", () => {
+        const item = globalResults[Number(btn.dataset.globalIdx)]; if (!item) return;
+        stopForm.elements.name.value = item.shortName; stopForm.elements.mapUrl.value = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.shortName} ${item.lat},${item.lon}`)}`;
+        stopForm.elements.placeId.value = ""; stopForm.elements.coords.value = JSON.stringify([item.lat, item.lon]); stopForm.elements.group.value = "自訂行程"; stopForm.elements.timeHour.focus();
+      }));
+      pickerList.querySelectorAll("[data-pick-id]").forEach(btn => btn.addEventListener("click", () => {
+        const p = placeById.get(btn.dataset.pickId); if (!p) return;
+        stopForm.elements.name.value = p.name; stopForm.elements.group.value = p.group; stopForm.elements.placeId.value = p.id;
+        stopForm.elements.mapUrl.value = (p && mapUrlOverrides[p.name]) || p.map || ""; stopForm.elements.coords.value = p.coords ? JSON.stringify(p.coords) : ""; stopForm.elements.timeHour.focus();
+      }));
+    }
     async function searchGlobalPlaces(query) {
-      const q = (query || pickerSearch.value).trim();
-      if (!q) {
-        announce("請先輸入想搜尋的地點名稱");
-        pickerSearch.focus();
-        return;
-      }
-      globalLoading = true;
-      globalSearchedQuery = q;
-      renderPickerList();
+      const q = (query || pickerSearch.value).trim(); if (!q) return announce("請輸入地點名稱");
+      globalLoading = true; globalSearchedQuery = q; renderPickerList();
       try {
-        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&accept-language=zh-TW,ja,en&limit=6`;
-        const resp = await fetch(url);
-        if (!resp.ok) throw new Error("search failed");
+        const resp = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&accept-language=zh-TW,ja,en&limit=6`);
         const data = await resp.json();
-        globalResults = (Array.isArray(data) ? data : []).map(item => ({
-          shortName: item.name || item.display_name.split(",")[0].trim(),
-          displayName: item.display_name,
-          lat: Number(item.lat),
-          lon: Number(item.lon)
-        }));
-        if (!globalResults.length) announce("找不到相符的全球地點，可改用 Google Maps 搜尋或直接填入");
-      } catch {
-        globalResults = [];
-        announce("全球搜尋連線失敗，可直接使用 Google Maps 搜尋或手動填入");
-      } finally {
-        globalLoading = false;
-        renderPickerList();
-      }
+        globalResults = (Array.isArray(data) ? data : []).map(item => ({ shortName: item.name || item.display_name.split(",")[0].trim(), displayName: item.display_name, lat: Number(item.lat), lon: Number(item.lon) }));
+        if (!globalResults.length) announce("找不到相符地點，可改用 Google Maps 搜尋");
+      } catch { globalResults = []; announce("連線失敗，可直接手動填入"); } finally { globalLoading = false; renderPickerList(); }
     }
-
     function openStopDialog(stopUid) {
       stopForm.elements.group.innerHTML = placeGroups.map(g => `<option value="${g}">${categoryLabels[g] || g}</option>`).join("");
       editingStopUid = stopUid || null;
-      const day = itinerary.days[activeDayIndex];
-      const existing = stopUid ? day.stops.find(s => s.uid === stopUid) : null;
+      const existing = stopUid ? itinerary.days[activeDayIndex].stops.find(s => s.uid === stopUid) : null;
       document.querySelector("#stop-dialog-title").textContent = existing ? "編輯行程地點" : "加入行程地點";
-      stopForm.elements.name.value = existing?.name || "";
-      stopForm.elements.mapUrl.value = existing?.mapUrl || "";
-      stopForm.elements.group.value = existing?.group || "餐廳";
-      initTimeSelectors(existing?.time || "");
-      stopForm.elements.memo.value = existing?.memo || "";
-      stopForm.elements.placeId.value = existing?.placeId || "";
+      stopForm.elements.name.value = existing?.name || ""; stopForm.elements.mapUrl.value = existing?.mapUrl || "";
+      stopForm.elements.group.value = existing?.group || "餐廳"; initTimeSelectors(existing?.time || "");
+      stopForm.elements.memo.value = existing?.memo || ""; stopForm.elements.placeId.value = existing?.placeId || "";
       stopForm.elements.coords.value = existing?.coords ? JSON.stringify(existing.coords) : "";
-      pickerSearch.value = "";
-      globalResults = [];
-      globalSearchedQuery = "";
-      renderPickerList();
-      stopDialog.showModal();
-      if (!existing) pickerSearch.focus(); else stopForm.elements.timeHour.focus();
+      pickerSearch.value = ""; globalResults = []; globalSearchedQuery = ""; renderPickerList(); stopDialog.showModal();
     }
-
     pickerSearch.addEventListener("input", renderPickerList);
     pickerGlobalBtn.addEventListener("click", () => searchGlobalPlaces());
+    pickerSavedBtn.addEventListener("click", () => { pickerSavedOnly = !pickerSavedOnly; pickerSavedBtn.setAttribute("aria-pressed", String(pickerSavedOnly)); renderPickerList(); });
     stopForm.elements.mapUrl.addEventListener("input", () => {
       const val = stopForm.elements.mapUrl.value.trim();
       if (!stopForm.elements.name.value.trim() && /\/maps\/place\//.test(val)) {
-        const extracted = extractQueryFromMapsUrl(val, "");
-        if (extracted && !/^-?\d+\.\d+,-?\d+\.\d+$/.test(extracted)) {
-          stopForm.elements.name.value = extracted;
-        }
+        const ext = extractQueryFromMapsUrl(val, "");
+        if (ext && !/^-?\d+\.\d+,-?\d+\.\d+$/.test(ext)) stopForm.elements.name.value = ext;
       }
     });
-    pickerSavedBtn.addEventListener("click", () => {
-      pickerSavedOnly = !pickerSavedOnly;
-      pickerSavedBtn.setAttribute("aria-pressed", String(pickerSavedOnly));
-      renderPickerList();
-    });
-
     stopForm.addEventListener("submit", e => {
       e.preventDefault();
-      const f = stopForm.elements;
-      const name = f.name.value.trim();
-      if (!name) return;
-      let parsedCoords = null;
-      try {
-        const c = f.coords.value ? JSON.parse(f.coords.value) : null;
-        if (Array.isArray(c) && c.length === 2) parsedCoords = c;
-      } catch {}
+      const f = stopForm.elements, name = f.name.value.trim(); if (!name) return;
+      let parsedCoords = null; try { const c = f.coords.value ? JSON.parse(f.coords.value) : null; if (Array.isArray(c) && c.length === 2) parsedCoords = c; } catch {}
+      const payload = { placeId: f.placeId.value || "", name, mapUrl: f.mapUrl.value.trim(), coords: parsedCoords, group: f.group.value, time: f.timeHour.value ? `${f.timeHour.value}:${f.timeMinute.value || "00"}` : "", memo: f.memo.value.trim() };
       const day = itinerary.days[activeDayIndex];
-      const formattedTime = f.timeHour.value ? `${f.timeHour.value}:${f.timeMinute.value || "00"}` : "";
-      const payload = {
-        placeId: f.placeId.value || "",
-        name,
-        mapUrl: f.mapUrl.value.trim(),
-        coords: parsedCoords,
-        group: f.group.value,
-        time: formattedTime,
-        memo: f.memo.value.trim()
-      };
-      if (editingStopUid) {
-        const idx = day.stops.findIndex(s => s.uid === editingStopUid);
-        if (idx >= 0) day.stops[idx] = { ...day.stops[idx], ...payload };
-        announce("行程已更新");
-      } else {
-        day.stops.push({ uid: `s-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, ...payload });
-        announce(`已加入 Day ${activeDayIndex + 1}`);
-      }
-      saveItinerary();
-      stopDialog.close();
-      renderDayTabs();
-      renderActiveDay();
+      if (editingStopUid) { const idx = day.stops.findIndex(s => s.uid === editingStopUid); if (idx >= 0) day.stops[idx] = { ...day.stops[idx], ...payload }; announce("行程已更新"); }
+      else { day.stops.push({ uid: `s-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, ...payload }); announce(`已加入 Day ${activeDayIndex + 1}`); }
+      saveItinerary(); stopDialog.close(); renderDayTabs(); renderActiveDay();
     });
-
     document.querySelector("#add-stop-btn").addEventListener("click", () => openStopDialog());
-    document.querySelector("#edit-day-btn").addEventListener("click", () => {
-      const day = itinerary.days[activeDayIndex];
-      dayForm.elements.title.value = day.title || "";
-      dayForm.elements.date.value = day.date || "";
-      dayDialog.showModal();
-      dayForm.elements.title.focus();
-    });
-    dayForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const day = itinerary.days[activeDayIndex];
-      day.title = dayForm.elements.title.value.trim() || `第 ${activeDayIndex + 1} 天`;
-      day.date = dayForm.elements.date.value.trim();
-      saveItinerary();
-      dayDialog.close();
-      renderActiveDay();
-      announce("已更新天數標題");
-    });
+    document.querySelector("#edit-day-btn").addEventListener("click", () => { const day = itinerary.days[activeDayIndex]; dayForm.elements.title.value = day.title || ""; dayForm.elements.date.value = day.date || ""; dayDialog.showModal(); });
+    dayForm.addEventListener("submit", e => { e.preventDefault(); const day = itinerary.days[activeDayIndex]; day.title = dayForm.elements.title.value.trim() || `第 ${activeDayIndex + 1} 天`; day.date = dayForm.elements.date.value.trim(); saveItinerary(); dayDialog.close(); renderActiveDay(); announce("已更新天數標題"); });
+    document.querySelector("#delete-day-btn").addEventListener("click", () => { if (itinerary.days.length <= 1) return announce("至少需保留 1 天"); if (!confirm(`要刪除 Day ${activeDayIndex + 1} 嗎？`)) return; itinerary.days.splice(activeDayIndex, 1); activeDayIndex = Math.max(0, activeDayIndex - 1); saveItinerary(); renderDayTabs(); renderActiveDay(); announce("已刪除該天行程"); });
+    document.querySelector("#reset-demo-btn").addEventListener("click", () => { if (!confirm("要恢復為預設示範行程嗎？")) return; itinerary = createDefaultItinerary(); activeDayIndex = 0; saveItinerary(); renderDayTabs(); renderActiveDay(); announce("已恢復示範行程"); });
 
-    document.querySelector("#edit-meta-btn").addEventListener("click", () => {
-      metaForm.elements.tripTitle.value = itinerary.tripTitle || "";
-      metaForm.elements.flight.value = itinerary.meta?.flight || "";
-      metaForm.elements.car.value = itinerary.meta?.car || "";
-      metaForm.elements.hotel.value = itinerary.meta?.hotel || "";
-      metaDialog.showModal();
+    /* ================= 2. Budget (with Split, Payer, Edit & Category Breakdown) ================= */
+    let editingExpenseId = null;
+    const fxInput = document.querySelector("#fx-rate"), expenseDialog = document.querySelector("#expense-dialog"), expenseForm = document.querySelector("#expense-form");
+    const splitPreviewEl = document.querySelector("#split-preview"), expenseSubmitBtn = document.querySelector("#expense-submit-btn");
+
+    function updateSplitPreview() {
+      const rate = Number(handbook.fxRate) || 0.215;
+      const amt = Number(expenseForm.elements.amount.value) || 0;
+      const cur = expenseForm.elements.currency.value;
+      const split = Math.max(1, parseInt(expenseForm.elements.splitCount.value, 10) || 1);
+      const jpyTotal = cur === "TWD" ? (amt / rate) : amt;
+      const perJpy = jpyTotal / split;
+      const perTwd = perJpy * rate;
+      splitPreviewEl.textContent = split > 1
+        ? `每人分攤（${split} 人）：¥${Math.round(perJpy).toLocaleString()}（約 NT$${Math.round(perTwd).toLocaleString()}）`
+        : `單人全額：¥${Math.round(perJpy).toLocaleString()}（約 NT$${Math.round(perTwd).toLocaleString()}）`;
+    }
+    ["amount", "currency", "splitCount"].forEach(n => expenseForm.elements[n].addEventListener("input", updateSplitPreview));
+    expenseForm.elements.currency.addEventListener("change", updateSplitPreview);
+
+    function renderBudget() {
+      const rate = Number(handbook.fxRate) || 0.215; fxInput.value = rate;
+      let totalJpy = 0, perPersonTotalJpy = 0;
+      const byCat = {}, byPayer = {};
+      handbook.expenses.forEach(ex => {
+        const jpy = ex.currency === "TWD" ? (ex.amount / rate) : ex.amount;
+        const split = Math.max(1, parseInt(ex.splitCount, 10) || 1);
+        totalJpy += jpy;
+        perPersonTotalJpy += (jpy / split);
+        const cat = ex.category || "其他";
+        byCat[cat] = (byCat[cat] || 0) + jpy;
+        const payer = (ex.payer || "").trim();
+        if (payer) byPayer[payer] = (byPayer[payer] || 0) + jpy;
+      });
+      document.querySelector("#budget-jpy").textContent = `¥${Math.round(totalJpy).toLocaleString()}`;
+      document.querySelector("#budget-twd").textContent = `約 NT$${Math.round(totalJpy * rate).toLocaleString()}`;
+      document.querySelector("#budget-per-person").textContent = `¥${Math.round(perPersonTotalJpy).toLocaleString()}`;
+      document.querySelector("#budget-per-person-twd").textContent = `約 NT$${Math.round(perPersonTotalJpy * rate).toLocaleString()}`;
+      document.querySelector("#budget-count").textContent = `${handbook.expenses.length} 筆`;
+
+      const payerEl = document.querySelector("#payer-summary");
+      const payerEntries = Object.entries(byPayer).sort((a, b) => b[1] - a[1]);
+      if (payerEntries.length) {
+        payerEl.hidden = false;
+        payerEl.innerHTML = payerEntries.map(([name, val]) => `<span class="payer-pill">👤 <strong>${escapeHtml(name)}</strong> 已代墊 ¥${Math.round(val).toLocaleString()}（約 NT$${Math.round(val * rate).toLocaleString()}）</span>`).join("");
+      } else { payerEl.hidden = true; }
+
+      const bdEl = document.querySelector("#budget-breakdown");
+      const entries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+      if (entries.length && totalJpy > 0) {
+        bdEl.hidden = false;
+        bdEl.innerHTML = entries.map(([cat, val]) => {
+          const pct = Math.round((val / totalJpy) * 100);
+          return `<div class="breakdown-row"><strong>${escapeHtml(cat)}</strong><div class="breakdown-bar-bg"><div class="breakdown-bar-fill" style="width:${pct}%"></div></div><span>¥${Math.round(val).toLocaleString()} (${pct}%)</span></div>`;
+        }).join("");
+      } else { bdEl.hidden = true; }
+
+      const list = document.querySelector("#expense-list");
+      list.innerHTML = handbook.expenses.length ? handbook.expenses.map(ex => {
+        const split = Math.max(1, parseInt(ex.splitCount, 10) || 1);
+        const jpy = ex.currency === "TWD" ? (ex.amount / rate) : ex.amount;
+        const perJpy = Math.round(jpy / split), perTwd = Math.round(perJpy * rate);
+        const splitText = split > 1 ? ` · ${split}人分攤，每人 ¥${perJpy.toLocaleString()} (NT$${perTwd.toLocaleString()})` : "";
+        return `
+        <div class="expense-row">
+          <div>
+            <strong>${escapeHtml(ex.title)}</strong>
+            <div style="font-size:11px;color:var(--zine-muted);">${escapeHtml(ex.category)}${ex.payer ? ` · 代墊：${escapeHtml(ex.payer)}` : ""}${splitText}${ex.note ? ` · ${escapeHtml(ex.note)}` : ""}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <strong style="margin-right:4px;">${ex.currency === "TWD" ? `NT$${Number(ex.amount).toLocaleString()}` : `¥${Number(ex.amount).toLocaleString()}`}</strong>
+            <button class="mini-pill-btn" type="button" data-edit-exp="${ex.id}">✎ 編輯</button>
+            <button class="mini-pill-btn danger" type="button" data-del-exp="${ex.id}">刪除</button>
+          </div>
+        </div>`;
+      }).join("") : `<p class="zine-meta">目前還沒有花費紀錄。</p>`;
+      list.querySelectorAll("[data-edit-exp]").forEach(b => b.addEventListener("click", () => {
+        const ex = handbook.expenses.find(x => x.id === b.dataset.editExp); if (!ex) return;
+        editingExpenseId = ex.id;
+        document.querySelector("#expense-dialog-title").textContent = "編輯旅遊花費";
+        expenseSubmitBtn.textContent = "儲存修改";
+        expenseForm.elements.title.value = ex.title; expenseForm.elements.amount.value = ex.amount;
+        expenseForm.elements.currency.value = ex.currency; expenseForm.elements.category.value = ex.category;
+        expenseForm.elements.splitCount.value = ex.splitCount || 1; expenseForm.elements.payer.value = ex.payer || "";
+        expenseForm.elements.note.value = ex.note || "";
+        updateSplitPreview();
+        expenseDialog.showModal();
+      }));
+      list.querySelectorAll("[data-del-exp]").forEach(b => b.addEventListener("click", () => { handbook.expenses = handbook.expenses.filter(x => x.id !== b.dataset.delExp); saveHandbook(); renderBudget(); }));
+    }
+    fxInput.addEventListener("change", () => { const v = parseFloat(fxInput.value); if (v > 0) { handbook.fxRate = v; saveHandbook(); renderBudget(); } });
+    document.querySelector("#add-expense-btn").addEventListener("click", () => {
+      editingExpenseId = null;
+      document.querySelector("#expense-dialog-title").textContent = "新增旅遊花費";
+      expenseSubmitBtn.textContent = "加入記帳";
+      expenseForm.reset();
+      expenseForm.elements.splitCount.value = 1;
+      updateSplitPreview();
+      expenseDialog.showModal();
     });
-    metaForm.addEventListener("submit", e => {
-      e.preventDefault();
-      itinerary.tripTitle = metaForm.elements.tripTitle.value.trim() || "旭川冬季自駕行程表";
-      itinerary.meta = {
-        flight: metaForm.elements.flight.value.trim(),
-        car: metaForm.elements.car.value.trim(),
-        hotel: metaForm.elements.hotel.value.trim()
+    expenseForm.addEventListener("submit", e => {
+      e.preventDefault(); const f = expenseForm.elements;
+      const item = {
+        id: editingExpenseId || `e-${Date.now()}`,
+        title: f.title.value.trim(),
+        amount: Number(f.amount.value),
+        currency: f.currency.value,
+        category: f.category.value,
+        splitCount: Math.max(1, parseInt(f.splitCount.value, 10) || 1),
+        payer: f.payer.value.trim(),
+        note: f.note.value.trim()
       };
-      saveItinerary();
-      metaDialog.close();
-      renderMeta();
-      announce("旅程基本資訊已更新");
+      if (editingExpenseId) { const i = handbook.expenses.findIndex(x => x.id === editingExpenseId); if (i >= 0) handbook.expenses[i] = item; announce("已更新花費"); }
+      else { handbook.expenses.unshift(item); announce("已新增花費"); }
+      saveHandbook(); expenseDialog.close(); renderBudget();
     });
 
-    document.querySelector("#delete-day-btn").addEventListener("click", () => {
-      if (itinerary.days.length <= 1) return announce("至少需保留 1 天行程");
-      if (!confirm(`要刪除 Day ${activeDayIndex + 1} 嗎？`)) return;
-      itinerary.days.splice(activeDayIndex, 1);
-      activeDayIndex = Math.max(0, activeDayIndex - 1);
-      saveItinerary();
-      renderDayTabs();
-      renderActiveDay();
-      announce("已刪除該天行程");
+    /* ================= 3. Packing (Grouped + Reset) ================= */
+    const packDialog = document.querySelector("#pack-dialog"), packForm = document.querySelector("#pack-form");
+    function renderPacking() {
+      const done = handbook.packing.filter(p => p.done).length, total = handbook.packing.length;
+      document.querySelector("#pack-stat").textContent = `${done} / ${total}`;
+      document.querySelector("#pack-bar").style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+      const groups = new Map();
+      handbook.packing.forEach(p => {
+        const cat = p.category || "其他";
+        if (!groups.has(cat)) groups.set(cat, []);
+        groups.get(cat).push(p);
+      });
+      const pg = document.querySelector("#packing-grid");
+      pg.innerHTML = [...groups.entries()].map(([cat, items]) => {
+        const gDone = items.filter(i => i.done).length;
+        return `<div><h3 class="pack-group-head"><span>${escapeHtml(cat)}</span><small style="color:var(--zine-muted);">${gDone}/${items.length}</small></h3><div class="packing-grid">${items.map(p => `
+          <div class="pack-item ${p.done ? "is-done" : ""}">
+            <label><input type="checkbox" data-toggle-pack="${p.id}" ${p.done ? "checked" : ""}><span><strong>${escapeHtml(p.name)}</strong></span></label>
+            <button class="mini-pill-btn danger" type="button" data-del-pack="${p.id}">✕</button>
+          </div>`).join("")}</div></div>`;
+      }).join("");
+      pg.querySelectorAll("[data-toggle-pack]").forEach(cb => cb.addEventListener("change", () => { const item = handbook.packing.find(x => x.id === cb.dataset.togglePack); if (item) { item.done = cb.checked; saveHandbook(); renderPacking(); } }));
+      pg.querySelectorAll("[data-del-pack]").forEach(b => b.addEventListener("click", () => { handbook.packing = handbook.packing.filter(x => x.id !== b.dataset.delPack); saveHandbook(); renderPacking(); }));
+    }
+    document.querySelector("#reset-pack-btn").addEventListener("click", () => {
+      if (!confirm("要取消全部行李物品的勾選狀態嗎？")) return;
+      handbook.packing.forEach(p => { p.done = false; });
+      saveHandbook(); renderPacking(); announce("已重置全部行李勾選");
     });
+    document.querySelector("#add-pack-btn").addEventListener("click", () => { packForm.reset(); packDialog.showModal(); });
+    packForm.addEventListener("submit", e => { e.preventDefault(); const f = packForm.elements; handbook.packing.push({ id: `p-${Date.now()}`, name: f.name.value.trim(), category: f.category.value, done: false }); saveHandbook(); packDialog.close(); renderPacking(); announce("已新增行李物品"); });
 
-    document.querySelector("#reset-demo-btn").addEventListener("click", () => {
-      if (!confirm("要恢復為預設的 4 天旭川示範行程嗎？")) return;
-      itinerary = createDefaultItinerary();
-      activeDayIndex = 0;
-      saveItinerary();
-      renderMeta();
-      renderDayTabs();
-      renderActiveDay();
-      announce("已恢復預設示範行程");
-    });
+    /* Share & Backup (File + URL + Text Code) */
+    const backupDialog = document.querySelector("#backup-dialog"), importFile = document.querySelector("#import-file"), importCodeInput = document.querySelector("#import-code-input");
+    const buildShareBundle = () => ({ itinerary, handbook: cleanHandbookPayload() });
+    const encodeShareToken = () => btoa(unescape(encodeURIComponent(JSON.stringify(buildShareBundle()))));
 
-    document.querySelector("#backup-btn").addEventListener("click", () => backupDialog.showModal());
+    document.querySelector("#backup-btn").addEventListener("click", () => { importCodeInput.value = ""; backupDialog.showModal(); });
     document.querySelector("#export-itinerary").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(itinerary, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `asahikawa-itinerary-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a); a.click(); a.remove();
-      URL.revokeObjectURL(url);
-      announce("已下載行程備份檔");
+      const blob = new Blob([JSON.stringify(buildShareBundle(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = `travel-handbook-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      announce("已下載手冊檔案，可直接傳給同行友人！");
+    });
+    document.querySelector("#copy-share-link").addEventListener("click", async () => {
+      const shareUrl = `${location.origin}${location.pathname}#share=${encodeURIComponent(encodeShareToken())}`;
+      try { await navigator.clipboard.writeText(shareUrl); announce("已複製分享連結！旅伴點開即可代入"); }
+      catch { prompt("請複製下方分享連結傳給旅伴：", shareUrl); }
+    });
+    document.querySelector("#copy-share-code").addEventListener("click", async () => {
+      const code = `ASAHIKAWA:${encodeShareToken()}`;
+      try { await navigator.clipboard.writeText(code); announce("已複製純文字手冊代碼，可貼到 LINE！"); }
+      catch { prompt("請複製下方手冊代碼傳給旅伴：", code); }
+    });
+    document.querySelector("#apply-import-code").addEventListener("click", () => {
+      const raw = importCodeInput.value.trim();
+      if (!raw) return announce("請先貼上旅伴傳來的手冊代碼");
+      try {
+        let data;
+        if (raw.startsWith("ASAHIKAWA:")) data = JSON.parse(decodeURIComponent(escape(atob(raw.slice(10).trim()))));
+        else if (raw.includes("#share=")) data = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(raw.split("#share=")[1])))));
+        else data = JSON.parse(raw);
+        if (!applyImportedData(data)) throw new Error();
+        backupDialog.close(); announce("已成功代入旅伴的手冊資料！");
+      } catch { announce("手冊代碼格式不正確"); }
     });
     document.querySelector("#import-trigger").addEventListener("click", () => importFile.click());
     importFile.addEventListener("change", async e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const file = e.target.files?.[0]; if (!file) return;
       try {
         const data = JSON.parse(await file.text());
-        if (!Array.isArray(data.days) || !data.days.length) throw new Error();
-        itinerary = data;
-        activeDayIndex = 0;
-        saveItinerary();
-        renderMeta();
-        renderDayTabs();
-        renderActiveDay();
-        backupDialog.close();
-        announce("已匯入行程檔");
-      } catch {
-        announce("行程檔格式不正確");
-      } finally {
-        importFile.value = "";
-      }
+        if (!applyImportedData(data)) throw new Error();
+        backupDialog.close(); announce("已成功匯入旅伴的手冊資料！");
+      } catch { announce("檔案格式不正確"); } finally { importFile.value = ""; }
     });
 
-    document.querySelectorAll("[data-close-dialog]").forEach(btn => btn.addEventListener("click", () => btn.closest("dialog").close()));
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
-    }
+    document.querySelectorAll("[data-close-dialog]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 
-    renderMeta();
-    renderDayTabs();
-    renderActiveDay();
+    renderTripHeader(); renderDayTabs(); renderActiveDay(); renderBudget(); renderPacking();
   </script>
 </body>
 </html>
