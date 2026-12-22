@@ -260,17 +260,13 @@
     <div class="masthead-split">
       <header class="hero" aria-label="旭川冬季雪景封面插畫">
         <img class="hero-art" src="assets/optimized/asahikawa-winter-cover-v2.jpg" alt="旭川冬季旅遊插畫" decoding="async">
-        <div class="hero-caption-bar">
-          <strong>ASAHIKAWA · 旭川冬旅小誌</strong>
-          <span>125 SPOTS · MAPCODE · TABELOG</span>
-        </div>
       </header>
 
       <section class="location-panel" aria-label="目前位置的天氣與道路摘要">
         <div class="location-panel-top">
           <div class="location-summary" aria-live="polite">
             <div class="location-pin" aria-hidden="true">⌖</div>
-            <div><strong id="location-title">目前位置的天氣與道路摘要</strong><span id="location-detail">允許定位後，可查看目前位置的即時天氣；道路資訊會整理為旭川地區摘要。</span></div>
+            <div><strong id="location-title">目前位置天氣與道路摘要</strong><span id="location-detail">允許定位後，可查看目前位置的即時天氣；道路資訊會整理為旭川地區摘要。</span></div>
           </div>
           <button id="locate-now" class="locate-now" type="button"><svg class="action-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2"/></svg><span>使用位置</span></button>
         </div>
@@ -284,7 +280,6 @@
           <div class="road-summary-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 3 5 21M17 3l2 18M12 5v3M12 12v3M12 19v2"/></svg></div>
           <div><strong id="road-summary-title">旭川地區道路摘要・讀取中</strong><span id="road-summary-detail">正在讀取由 GitHub Actions 定時更新的官方道路管制資料。</span><a id="road-source-link" class="road-source-link" href="https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spTukokisei_81_1.html?page=10&amp;zoom=9&amp;ido=43.770&amp;keido=142.365" target="_blank" rel="noopener noreferrer">查看國土交通省官方完整地圖</a><details id="road-details" class="road-details" hidden><summary id="road-details-summary">展開查看管制區間</summary><ul id="road-items" class="road-items"></ul></details></div>
         </div>
-        <p id="location-note" class="location-note">位置只用於本次查詢，不會儲存在網站。定位功能需使用 HTTPS 網址並由瀏覽器授權。</p>
       </section>
     </div>
 
@@ -306,9 +301,9 @@
           <button id="search-clear" class="search-clear" type="button" aria-label="清除搜尋" hidden>✕</button>
         </div>
         <div class="library-actions">
-          <button id="add-place" class="library-button primary" type="button">＋ 新增地點</button>
-          <button id="saved-places" class="library-button" type="button" aria-pressed="false"><svg class="action-icon icon-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.3c0 5-8.8 10.1-8.8 10.1S3.2 13.3 3.2 8.3A4.8 4.8 0 0 1 12 5.6a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>我的收藏 <span id="saved-count"></span></button>
-          <button id="backup-btn" class="library-button" type="button">⇅ 備份資料</button>
+          <button id="add-place" class="library-button primary" type="button"><svg class="action-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新增地點</span></button>
+          <button id="saved-places" class="library-button" type="button" aria-pressed="false"><svg class="action-icon icon-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.3c0 5-8.8 10.1-8.8 10.1S3.2 13.3 3.2 8.3A4.8 4.8 0 0 1 12 5.6a4.8 4.8 0 0 1 8.8 2.7Z"/></svg><span>我的收藏</span> <span id="saved-count"></span></button>
+          <button id="backup-btn" class="library-button" type="button"><svg class="action-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16V4m0 0-3 3m3-3 3 3M17 8v12m0 0 3-3m-3 3-3-3"/></svg><span>備份資料</span></button>
         </div>
       </div>
       <div id="filters-wrap" class="filters-wrap">
@@ -335,7 +330,7 @@
     <p class="note">滑雪場卡片的天氣與氣溫為天氣模型資料，積雪深度為模型估算，非滑雪場現場實測；頁面開啟期間每 30 分鐘更新。資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>。食べログ分數會更新，點擊分數可查看店家頁面。MapCode 依目前行程資料整理；若地圖搜尋結果不符，請以目的地名稱與地址核對。</p>
     <footer class="footer">ASAHIKAWA · 個人旅行地點清單 · Weather data by Open-Meteo</footer>
   </main>
-  <button id="back-to-top" class="back-to-top" type="button" aria-label="回到頂部">↑ 頂部</button>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="回到頂部"><svg class="action-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>頂部</span></button>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="place-dialog" aria-labelledby="place-dialog-title">
     <form id="place-form" class="dialog-form">
@@ -375,6 +370,35 @@
       </div>
       <div class="dialog-actions"><button type="button" data-close-dialog>關閉</button></div>
     </div>
+  </dialog>
+  <dialog id="itin-add-dialog" aria-labelledby="itin-add-title">
+    <form id="itin-add-form" class="dialog-form">
+      <h2 id="itin-add-title">加入每日行程</h2>
+      <p id="itin-add-place" class="dialog-help" style="font-weight:700;color:var(--zine-ink);margin-bottom:12px;"></p>
+      <div class="form-grid">
+        <label class="form-field">選擇日期／天數
+          <select name="dayIndex"></select>
+        </label>
+        <div class="form-field">
+          <span>預計時間（點選設定）</span>
+          <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;">
+            <select name="timeHour" aria-label="預計小時"></select>
+            <span style="font-weight:800;text-align:center;">:</span>
+            <select name="timeMinute" aria-label="預計分鐘"></select>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">
+            <button class="tag-suggest-chip" type="button" data-itin-preset="">彈性</button>
+            <button class="tag-suggest-chip" type="button" data-itin-preset="08:30">08:30</button>
+            <button class="tag-suggest-chip" type="button" data-itin-preset="12:00">12:00</button>
+            <button class="tag-suggest-chip" type="button" data-itin-preset="15:00">15:00</button>
+            <button class="tag-suggest-chip" type="button" data-itin-preset="18:00">18:00</button>
+            <button class="tag-suggest-chip" type="button" data-itin-preset="20:00">20:00</button>
+          </div>
+        </div>
+        <label class="form-field">備註（選填）<input name="memo" maxlength="200" placeholder="例如 預約時間、必點菜色" autocomplete="off"></label>
+      </div>
+      <div class="dialog-actions"><button type="button" data-close-dialog>取消</button><button class="submit" type="submit">加入行程</button></div>
+    </form>
   </dialog>
 
   <script type="module">
@@ -504,12 +528,20 @@
       {"name":"Korokoro 橡子 麵包店","group":"餐廳","icon":"🍞","cuisine":"麵包","intro":"想試一道鹹口味麵包，找「ちくわパン」：竹輪裡塞著鮪魚沙拉。旭川店還有包進兩塊銀貓炸雞的醬油炸雞麵包。","code":"79 343 495*24","map":"https://maps.app.goo.gl/kT51ikbN312eqZdN7"},
       {"name":"Daiichi","group":"購物","icon":"🛒","intro":"旭川的超級市場；建議依營業時間與採買需求安排。","code":"79 381 341*30","map":"Daiichi, Asahikawa, Hokkaido"},
       {"name":"独酌 三四郎","group":"餐廳","icon":"🍶","code":"79 343 787*24","rating":"3.56","tabelog":"https://tabelog.com/tw/hokkaido/A0104/A010401/1014057/","map":"https://www.google.com/maps/place/%E7%8B%AC%E9%85%8C+%E4%B8%89%E5%9B%9B%E9%83%8E/@43.7681378,142.3550842,19z/data=!3m1!5s0x5f0ce60e6db3905f:0x9ea313d2472f0d84!4m6!3m5!1s0x5f0ce60e6dad38e7:0x8a7108752f677b9!8m2!3d43.7681884!4d142.356459!16s%2Fg%2F1v3kmw8n?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D","intro":"以店內料理為主，整體口碑穩定；可留意店內人氣料理與用餐時段。"},
-      {"name":"奥芝商店 旭川亭","group":"餐廳","icon":"🍛","cuisine":"蝦味湯咖哩","intro":"蝦出汁湯咖哩名店，古民家風空間，評論常提到湯頭濃郁與配料豐富。","code":"79 431 653*62","rating":"3.54","tabelog":"https://tabelog.com/hokkaido/A0104/A010401/1008896/","map":"https://www.google.com/maps/place/Okushiba+Shouten+asahikawatei/@43.7916417,142.3443262,17z/","coords":[43.7916417,142.3443262]}
+      {"name":"奥芝商店 旭川亭","group":"餐廳","icon":"🍛","cuisine":"蝦味湯咖哩","intro":"蝦出汁湯咖哩名店，古民家風空間，評論常提到湯頭濃郁與配料豐富。","code":"79 431 653*62","rating":"3.54","tabelog":"https://tabelog.com/hokkaido/A0104/A010401/1008896/","map":"https://www.google.com/maps/place/Okushiba+Shouten+asahikawatei/@43.7916417,142.3443262,17z/","coords":[43.7916417,142.3443262]},
+      {"name":"富良野滑雪場北之峰區","group":"滑雪","icon":"⛷️","intro":"富良野滑雪場北之峰區域，鄰近北之峰纜車與市區，適合安排富良野粉雪行程；可依雪況、雪道難度與交通安排選擇。","code":"919 552 687*47","map":"Furano Ski Resort Kitanomine Zone, Hokkaido","official":"https://www.princehotels.co.jp/ski/furano/winter/","trailMap":"https://www.princehotels.co.jp/ski/furano/winter/","coords":[43.342588,142.3575535],"weatherKey":"furano-kitanomine","skiResort":true},
+      {"name":"富良野滑雪場","group":"滑雪","icon":"🏂","intro":"北海道代表性大型粉雪渡假村（富良野區／新富良野王子飯店側），雪道長且景觀開闊；可依雪況、雪道難度與交通安排選擇。","code":"919 552 687*47","map":"Furano Ski Resort, Hokkaido","official":"https://www.princehotels.co.jp/ski/furano/winter/","trailMap":"https://www.princehotels.co.jp/ski/furano/winter/","coords":[43.3249606,142.3532411],"weatherKey":"furano","skiResort":true},
+      {"name":"大雪山旭岳滑雪場","group":"滑雪","icon":"🎿","intro":"搭乘大雪山旭岳纜車直上高山粉雪區，以自然非壓雪粉雪與長距離滑道聞名；出發前務必確認纜車運行與天候安全。","code":"796 861 037*71","map":"Asahidake Ski Course, Higashikawa, Hokkaido","official":"https://asahidake.hokkaido.jp/ja/","trailMap":"https://asahidake.hokkaido.jp/topics/wp-content/themes/asahidake_custom/images/common/bnr_05_ja.jpg","coords":[43.6542662,142.8007921],"weatherKey":"asahidake","skiResort":true},
+      {"name":"大雪山層雲峽 黑岳滑雪場","group":"滑雪","icon":"⛷️","intro":"位於層雲峽溫泉街旁，需搭黑岳纜車轉雙人吊椅上山，雪季長且可順道安排層雲峽溫泉與冰瀑祭。","code":"623 204 543*20","map":"Daisetsuzan Sounkyo Kurodake Ski Resort, Hokkaido","official":"https://www.rinyu.co.jp/kurodake/","trailMap":"https://www.rinyu.co.jp/kurodake/","coords":[43.708627,142.9370071],"weatherKey":"kurodake","skiResort":true}
     ];
 
     const mapUrlOverrides = {
       "Korokoro 橡子 麵包店": "https://maps.app.goo.gl/kT51ikbN312eqZdN7",
-      "独酌 三四郎": "https://www.google.com/maps/place/%E7%8B%AC%E9%85%8C+%E4%B8%89%E5%9B%9B%E9%83%8E/@43.7681378,142.3550842,19z/data=!3m1!5s0x5f0ce60e6db3905f:0x9ea313d2472f0d84!4m6!3m5!1s0x5f0ce60e6dad38e7:0x8a7108752f677b9!8m2!3d43.7681884!4d142.356459!16s%2Fg%2F1v3kmw8n?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D"
+      "独酌 三四郎": "https://www.google.com/maps/place/%E7%8B%AC%E9%85%8C+%E4%B8%89%E5%9B%9B%E9%83%8E/@43.7681378,142.3550842,19z/data=!3m1!5s0x5f0ce60e6db3905f:0x9ea313d2472f0d84!4m6!3m5!1s0x5f0ce60e6dad38e7:0x8a7108752f677b9!8m2!3d43.7681884!4d142.356459!16s%2Fg%2F1v3kmw8n?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+      "富良野滑雪場北之峰區": "https://maps.app.goo.gl/JRrgS6iJsqZEVfNT6",
+      "富良野滑雪場": "https://maps.app.goo.gl/KnwigPMA8YtrTw936",
+      "大雪山旭岳滑雪場": "https://maps.app.goo.gl/PCB5uZWvZexD5h37A",
+      "大雪山層雲峽 黑岳滑雪場": "https://maps.app.goo.gl/5Qb6CqwBkwXfSrPX6"
     };
     places.find(p => p.name === "Korokoro 橡子 麵包店").map = "Korokoro Neighborhood Bakery";
     places.find(p => p.name === "独酌 三四郎").map = "独酌 三四郎, Asahikawa, Hokkaido";
@@ -522,7 +554,8 @@
     const storageKeys = {custom:"asahikawa-custom-places", saved:"asahikawa-saved-places", tags:"asahikawa-place-tags"};
     const icons = {
       heart: '<svg class="action-icon icon-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.3c0 5-8.8 10.1-8.8 10.1S3.2 13.3 3.2 8.3A4.8 4.8 0 0 1 12 5.6a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>',
-      tag: '<svg class="action-icon icon-tag" viewBox="0 0 24 24" aria-hidden="true"><path d="m20.4 13-7.3 7.3a2.2 2.2 0 0 1-3.1 0L3.7 14V4.5h9.5l7.2 7.2a.9.9 0 0 1 0 1.3Z"/><circle cx="8.2" cy="8.2" r="1.1"/></svg>'
+      tag: '<svg class="action-icon icon-tag" viewBox="0 0 24 24" aria-hidden="true"><path d="m20.4 13-7.3 7.3a2.2 2.2 0 0 1-3.1 0L3.7 14V4.5h9.5l7.2 7.2a.9.9 0 0 1 0 1.3Z"/><circle cx="8.2" cy="8.2" r="1.1"/></svg>',
+      calPlus: '<svg class="action-icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 9.5h17M12 12.5v5M9.5 15h5"/></svg>'
     };
     places.forEach((place, index) => { place.id = `official-${index}`; place.builtIn = true; });
     let selected = "全部";
@@ -613,7 +646,7 @@
     async function loadCurrentLocationWeather() {
       const [lat, lng] = currentLocationCoords;
       locationWeather.hidden = false;
-      locationNote.textContent = "正在讀取目前位置的天氣資料…";
+      if (locationNote) locationNote.textContent = "正在讀取目前位置的天氣資料…";
       try {
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,precipitation,snowfall&timezone=Asia%2FTokyo`;
         const response = await fetch(url);
@@ -623,9 +656,9 @@
         document.querySelector("#location-temperature").textContent = `${Math.round(current.temperature_2m)}°C／${Math.round(current.apparent_temperature)}°C`;
         document.querySelector("#location-wind").textContent = `${Math.round(current.wind_speed_10m)}／${Math.round(current.wind_gusts_10m)} km/h`;
         document.querySelector("#location-precipitation").textContent = `${current.precipitation || 0}／${current.snowfall || 0} mm`;
-        locationNote.textContent = `天氣資料時間 ${String(current.time || "").replace("T", " ")}（日本時間）。道路摘要僅在取得可驗證的即時資料後才會顯示。`;
+        if (locationNote) locationNote.textContent = `天氣資料時間 ${String(current.time || "").replace("T", " ")}（日本時間）。道路摘要僅在取得可驗證的即時資料後才會顯示。`;
       } catch {
-        locationNote.textContent = "目前無法載入天氣資料，請稍後再試。道路資訊仍可從上方官方連結查看。";
+        if (locationNote) locationNote.textContent = "目前無法載入天氣資料，請稍後再試。道路資訊仍可從上方官方連結查看。";
       }
     }
     function showLocationIssue(message) {
@@ -778,12 +811,13 @@
           ${p.weatherKey ? weatherMarkup(p.weatherKey) : ""}
           ${p.rating ? `<div class="rating-row"><span class="rating-star" aria-hidden="true">★</span><a class="rating" href="${escapeHtml(p.tabelog)}" target="_blank" rel="noopener noreferrer" aria-label="開啟 ${escapeHtml(p.name)} 的食べログ頁面">食べログ ${escapeHtml(p.rating)}</a><span class="rating-source">點擊查看店家頁</span></div>` : ""}
           <div class="code-row"><span class="code">${p.code ? `MAPCODE ${escapeHtml(p.code)}` : "MapCode 尚未整理"}</span>${p.code ? `<button class="copy" type="button" data-code="${escapeHtml(p.code)}" aria-label="複製 ${escapeHtml(p.name)} 的 MapCode">複製</button>` : ""}</div>
-          <div class="actions">${p.official ? `<a class="map-btn" href="${escapeHtml(p.official)}" target="_blank" rel="noopener noreferrer">↗ 滑雪場官網</a><a class="map-btn" href="${escapeHtml(p.trailMap)}" target="_blank" rel="noopener noreferrer">↗ 雪道地圖</a>` : ""}${p.map || p.name ? `<a class="map-btn" href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer">↗ Google Maps</a>` : ""}<div class="quick-actions"><button class="save-btn ${saved ? "is-saved" : ""}" type="button" data-save="${p.id}" aria-label="${saved ? "從" : "加入"} ${escapeHtml(p.name)} 的收藏" title="${saved ? "移除收藏" : "加入收藏"}">${icons.heart}</button><button class="tag-btn" type="button" data-tags="${p.id}" aria-label="管理 ${escapeHtml(p.name)} 的標籤" title="管理標籤">${icons.tag}</button></div></div>
+          <div class="actions">${p.official ? `<a class="map-btn" href="${escapeHtml(p.official)}" target="_blank" rel="noopener noreferrer">↗ 官網</a><a class="map-btn" href="${escapeHtml(p.trailMap)}" target="_blank" rel="noopener noreferrer">↗ 雪道圖</a>` : ""}${p.map || p.name ? `<a class="map-btn" href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer">↗ Google Maps</a>` : ""}<div class="quick-actions"><button class="itin-btn" type="button" data-to-itin="${p.id}" aria-label="將 ${escapeHtml(p.name)} 加入行程" title="加入每日行程">${icons.calPlus}<span>行程</span></button><button class="save-btn ${saved ? "is-saved" : ""}" type="button" data-save="${p.id}" aria-label="${saved ? "從" : "加入"} ${escapeHtml(p.name)} 的收藏" title="${saved ? "移除收藏" : "加入收藏"}">${icons.heart}</button><button class="tag-btn" type="button" data-tags="${p.id}" aria-label="管理 ${escapeHtml(p.name)} 的標籤" title="管理標籤">${icons.tag}</button></div></div>
           ${p.builtIn ? "" : `<div class="card-tools"><button class="edit-btn" type="button" data-edit="${p.id}">編輯</button><button class="delete-btn" type="button" data-delete="${p.id}">刪除</button></div>`}
           </div>
         </article>`;
       }).join("");
       grid.querySelectorAll(".copy").forEach(button => button.addEventListener("click", () => copyCode(button.dataset.code)));
+      grid.querySelectorAll("[data-to-itin]").forEach(button => button.addEventListener("click", () => openItinAddDialog(button.dataset.toItin)));
       grid.querySelectorAll("[data-save]").forEach(button => button.addEventListener("click", () => toggleSaved(button.dataset.save)));
       grid.querySelectorAll("[data-tags]").forEach(button => button.addEventListener("click", () => openTagDialog(button.dataset.tags)));
       grid.querySelectorAll("[data-edit]").forEach(button => button.addEventListener("click", () => openPlaceDialog(button.dataset.edit)));
@@ -808,6 +842,99 @@
       window.clearTimeout(announce.timer);
       announce.timer = window.setTimeout(() => toast.classList.remove("show"), 1700);
     }
+    const itinAddDialog = document.querySelector("#itin-add-dialog");
+    const itinAddForm = document.querySelector("#itin-add-form");
+    const itinAddPlaceEl = document.querySelector("#itin-add-place");
+    let itinTargetPlaceId = null;
+
+    function initItinTimeSelectors(value) {
+      const hourSel = itinAddForm.elements.timeHour;
+      const minSel = itinAddForm.elements.timeMinute;
+      hourSel.innerHTML = `<option value="">彈性</option>` + Array.from({ length: 24 }, (_, h) => {
+        const hh = String(h).padStart(2, "0");
+        return `<option value="${hh}">${hh} 時</option>`;
+      }).join("");
+      const mins = ["00", "05", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55"];
+      const match = String(value || "").trim().match(/^(\d{1,2}):(\d{2})$/);
+      const parsedH = match ? match[1].padStart(2, "0") : "";
+      const parsedM = match ? match[2].padStart(2, "0") : "00";
+      minSel.innerHTML = mins.map(m => `<option value="${m}">${m} 分</option>`).join("");
+      hourSel.value = parsedH;
+      minSel.value = parsedH ? parsedM : "00";
+      minSel.disabled = !hourSel.value;
+    }
+    itinAddForm.elements.timeHour.addEventListener("change", () => {
+      itinAddForm.elements.timeMinute.disabled = !itinAddForm.elements.timeHour.value;
+    });
+    itinAddForm.querySelectorAll("[data-itin-preset]").forEach(btn => btn.addEventListener("click", () => {
+      initItinTimeSelectors(btn.dataset.itinPreset);
+    }));
+
+    function getSharedItinerary() {
+      let itin = readStorage("asahikawa-itinerary-v1", null);
+      if (!itin || !Array.isArray(itin.days) || !itin.days.length) {
+        itin = {
+          tripTitle: "東京・北海道・旭川冬旅手冊",
+          days: [
+            { id: "day-1", title: "第 1 天行程", date: "", stops: [] },
+            { id: "day-2", title: "第 2 天行程", date: "", stops: [] },
+            { id: "day-3", title: "第 3 天行程", date: "", stops: [] }
+          ]
+        };
+      }
+      return itin;
+    }
+
+    function openItinAddDialog(placeId) {
+      const place = allPlaces().find(p => p.id === placeId);
+      if (!place) return;
+      itinTargetPlaceId = placeId;
+      itinAddPlaceEl.textContent = place.name;
+      const itin = getSharedItinerary();
+      const hb = readStorage("asahikawa-handbook-v1", null);
+      const startDate = hb?.trip?.startDate || "";
+      itinAddForm.elements.dayIndex.innerHTML = itin.days.map((d, idx) => {
+        let dLabel = d.date && d.date !== `Day ${idx + 1}` ? d.date : "";
+        if (!dLabel && startDate) {
+          const dt = new Date(startDate + "T00:00:00");
+          if (!Number.isNaN(dt.getTime())) {
+            dt.setDate(dt.getDate() + idx);
+            const w = ["日", "一", "二", "三", "四", "五", "六"][dt.getDay()];
+            dLabel = `${dt.getMonth() + 1}/${dt.getDate()} (${w})`;
+          }
+        }
+        return `<option value="${idx}">Day ${idx + 1}${dLabel ? ` · ${escapeHtml(dLabel)}` : ""} · ${escapeHtml(d.title || "")}</option>`;
+      }).join("");
+      initItinTimeSelectors("");
+      itinAddForm.elements.memo.value = "";
+      itinAddDialog.showModal();
+    }
+
+    itinAddForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const place = allPlaces().find(p => p.id === itinTargetPlaceId);
+      if (!place) return;
+      const itin = getSharedItinerary();
+      const dayIdx = Math.max(0, Math.min(itin.days.length - 1, Number(itinAddForm.elements.dayIndex.value) || 0));
+      const f = itinAddForm.elements;
+      const timeVal = f.timeHour.value ? `${f.timeHour.value}:${f.timeMinute.value || "00"}` : "";
+      itin.days[dayIdx].stops.push({
+        uid: `s-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        placeId: place.id,
+        name: place.name,
+        mapUrl: (place && mapUrlOverrides[place.name]) || place.map || "",
+        coords: place.coords || null,
+        group: place.group,
+        time: timeVal,
+        memo: f.memo.value.trim()
+      });
+      const toMin = t => { const m = String(t || "").match(/^(\d{1,2}):(\d{2})$/); return m ? Number(m[1]) * 60 + Number(m[2]) : 99999; };
+      itin.days[dayIdx].stops.sort((a, b) => toMin(a.time) - toMin(b.time));
+      writeStorage("asahikawa-itinerary-v1", itin);
+      itinAddDialog.close();
+      announce(`已將「${place.name}」加入 Day ${dayIdx + 1}${timeVal ? `（${timeVal}）` : ""}`);
+    });
+
     function toggleSaved(placeId) {
       if (savedPlaceIds.has(placeId)) {
         savedPlaceIds.delete(placeId);
