@@ -322,7 +322,7 @@ body.theme-magazine {
   margin: 14px 0 0;
   padding: 0 2px;
   color: var(--zine-ink-soft);
-  font-family: var(--zine-serif);
+  font-family: var(--zine-sans);
   font-size: 13px;
   line-height: 1.7;
   text-align: left;
@@ -867,6 +867,21 @@ dialog {
   border-radius: var(--zine-radius);
   background: var(--zine-surface);
 }
+.theme-magazine .dialog-actions button {
+  border-color: var(--zine-line);
+  border-radius: var(--zine-radius);
+  background: var(--zine-surface);
+  color: var(--zine-ink);
+}
+.theme-magazine .dialog-actions .submit {
+  border-color: var(--zine-accent);
+  background: var(--zine-accent);
+  color: var(--zine-surface);
+}
+.theme-magazine .footer {
+  border-top-color: var(--zine-line);
+  color: var(--zine-muted);
+}
 .dialog-sublabel { margin: 0 0 6px; color: var(--zine-muted); font-size: 11px; font-weight: 700; }
 .tag-suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .tag-suggest-chip {
@@ -908,13 +923,39 @@ dialog {
 .backup-btn.primary { border-color: var(--zine-accent); background: var(--zine-accent); color: var(--zine-surface); }
 
 /* Shared Nearby Page Tokens */
-.nearby-card, .nearby-name, .back, .lead { color: var(--zine-ink); }
+.theme-magazine .panel { border-radius: var(--zine-radius) !important; border-color: var(--zine-line); background: var(--zine-surface); box-shadow: var(--zine-shadow); }
+.theme-magazine .panel h1 { font-size: clamp(22px, 3.4vw, 26px); letter-spacing: .05em; }
+.theme-magazine .nearby-card {
+  border-color: var(--zine-line);
+  border-radius: var(--zine-radius);
+  background: var(--zine-surface);
+  color: var(--zine-ink);
+  box-shadow: var(--zine-shadow);
+}
+.theme-magazine .nearby-card::after { display: none; }
+.theme-magazine .nearby-icon {
+  border-radius: var(--zine-radius);
+  border-color: #d4dfd7;
+  background: var(--zine-surface-tint);
+  color: var(--zine-accent);
+}
+.nearby-name, .back, .lead { color: var(--zine-ink); }
 .locate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border-radius: var(--zine-radius) !important;
   border-color: var(--zine-accent) !important;
   background: var(--zine-accent) !important;
   color: var(--zine-surface) !important;
   box-shadow: none !important;
+}
+.locate-now {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 .locate:hover { background: var(--zine-accent-hover) !important; }
 
