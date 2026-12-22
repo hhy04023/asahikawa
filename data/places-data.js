@@ -123,12 +123,20 @@
       {"name":"Korokoro 橡子 麵包店","group":"餐廳","icon":"🍞","cuisine":"麵包","intro":"想試一道鹹口味麵包，找「ちくわパン」：竹輪裡塞著鮪魚沙拉。旭川店還有包進兩塊銀貓炸雞的醬油炸雞麵包。","code":"79 343 495*24","map":"https://maps.app.goo.gl/kT51ikbN312eqZdN7"},
       {"name":"Daiichi","group":"購物","icon":"🛒","intro":"旭川的超級市場；建議依營業時間與採買需求安排。","code":"79 381 341*30","map":"Daiichi, Asahikawa, Hokkaido"},
       {"name":"独酌 三四郎","group":"餐廳","icon":"🍶","code":"79 343 787*24","rating":"3.56","tabelog":"https://tabelog.com/tw/hokkaido/A0104/A010401/1014057/","map":"https://www.google.com/maps/place/%E7%8B%AC%E9%85%8C+%E4%B8%89%E5%9B%9B%E9%83%8E/@43.7681378,142.3550842,19z/data=!3m1!5s0x5f0ce60e6db3905f:0x9ea313d2472f0d84!4m6!3m5!1s0x5f0ce60e6dad38e7:0x8a7108752f677b9!8m2!3d43.7681884!4d142.356459!16s%2Fg%2F1v3kmw8n?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D","intro":"以店內料理為主，整體口碑穩定；可留意店內人氣料理與用餐時段。"},
-      {"name":"奥芝商店 旭川亭","group":"餐廳","icon":"🍛","cuisine":"蝦味湯咖哩","intro":"蝦出汁湯咖哩名店，古民家風空間，評論常提到湯頭濃郁與配料豐富。","code":"79 431 653*62","rating":"3.54","tabelog":"https://tabelog.com/hokkaido/A0104/A010401/1008896/","map":"https://www.google.com/maps/place/Okushiba+Shouten+asahikawatei/@43.7916417,142.3443262,17z/","coords":[43.7916417,142.3443262]}
+      {"name":"奥芝商店 旭川亭","group":"餐廳","icon":"🍛","cuisine":"蝦味湯咖哩","intro":"蝦出汁湯咖哩名店，古民家風空間，評論常提到湯頭濃郁與配料豐富。","code":"79 431 653*62","rating":"3.54","tabelog":"https://tabelog.com/hokkaido/A0104/A010401/1008896/","map":"https://www.google.com/maps/place/Okushiba+Shouten+asahikawatei/@43.7916417,142.3443262,17z/","coords":[43.7916417,142.3443262]},
+      {"name":"富良野滑雪場北之峰區","group":"滑雪","icon":"⛷️","intro":"富良野滑雪場北之峰區域，鄰近北之峰纜車與市區，適合安排富良野粉雪行程；可依雪況、雪道難度與交通安排選擇。","code":"919 552 687*47","map":"Furano Ski Resort Kitanomine Zone, Hokkaido","official":"https://www.princehotels.co.jp/ski/furano/winter/","trailMap":"https://www.princehotels.co.jp/ski/furano/winter/","coords":[43.342588,142.3575535],"weatherKey":"furano-kitanomine","skiResort":true},
+      {"name":"富良野滑雪場","group":"滑雪","icon":"🏂","intro":"北海道代表性大型粉雪渡假村（富良野區／新富良野王子飯店側），雪道長且景觀開闊；可依雪況、雪道難度與交通安排選擇。","code":"919 552 687*47","map":"Furano Ski Resort, Hokkaido","official":"https://www.princehotels.co.jp/ski/furano/winter/","trailMap":"https://www.princehotels.co.jp/ski/furano/winter/","coords":[43.3249606,142.3532411],"weatherKey":"furano","skiResort":true},
+      {"name":"大雪山旭岳滑雪場","group":"滑雪","icon":"🎿","intro":"搭乘大雪山旭岳纜車直上高山粉雪區，以自然非壓雪粉雪與長距離滑道聞名；出發前務必確認纜車運行與天候安全。","code":"796 861 037*71","map":"Asahidake Ski Course, Higashikawa, Hokkaido","official":"https://asahidake.hokkaido.jp/ja/","trailMap":"https://asahidake.hokkaido.jp/topics/wp-content/themes/asahidake_custom/images/common/bnr_05_ja.jpg","coords":[43.6542662,142.8007921],"weatherKey":"asahidake","skiResort":true},
+      {"name":"大雪山層雲峽 黑岳滑雪場","group":"滑雪","icon":"⛷️","intro":"位於層雲峽溫泉街旁，需搭黑岳纜車轉雙人吊椅上山，雪季長且可順道安排層雲峽溫泉與冰瀑祭。","code":"623 204 543*20","map":"Daisetsuzan Sounkyo Kurodake Ski Resort, Hokkaido","official":"https://www.rinyu.co.jp/kurodake/","trailMap":"https://www.rinyu.co.jp/kurodake/","coords":[43.708627,142.9370071],"weatherKey":"kurodake","skiResort":true}
     ];
 
     export const mapUrlOverrides = {
       "Korokoro 橡子 麵包店": "https://maps.app.goo.gl/kT51ikbN312eqZdN7",
-      "独酌 三四郎": "https://www.google.com/maps/place/%E7%8B%AC%E9%85%8C+%E4%B8%89%E5%9B%9B%E9%83%8E/@43.7681378,142.3550842,19z/data=!3m1!5s0x5f0ce60e6db3905f:0x9ea313d2472f0d84!4m6!3m5!1s0x5f0ce60e6dad38e7:0x8a7108752f677b9!8m2!3d43.7681884!4d142.356459!16s%2Fg%2F1v3kmw8n?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D"
+      "独酌 三四郎": "https://www.google.com/maps/place/%E7%8B%AC%E9%85%8C+%E4%B8%89%E5%9B%9B%E9%83%8E/@43.7681378,142.3550842,19z/data=!3m1!5s0x5f0ce60e6db3905f:0x9ea313d2472f0d84!4m6!3m5!1s0x5f0ce60e6dad38e7:0x8a7108752f677b9!8m2!3d43.7681884!4d142.356459!16s%2Fg%2F1v3kmw8n?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+      "富良野滑雪場北之峰區": "https://maps.app.goo.gl/JRrgS6iJsqZEVfNT6",
+      "富良野滑雪場": "https://maps.app.goo.gl/KnwigPMA8YtrTw936",
+      "大雪山旭岳滑雪場": "https://maps.app.goo.gl/PCB5uZWvZexD5h37A",
+      "大雪山層雲峽 黑岳滑雪場": "https://maps.app.goo.gl/5Qb6CqwBkwXfSrPX6"
     };
     places.find(p => p.name === "Korokoro 橡子 麵包店").map = "Korokoro Neighborhood Bakery";
     places.find(p => p.name === "独酌 三四郎").map = "独酌 三四郎, Asahikawa, Hokkaido";
