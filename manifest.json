@@ -1,0 +1,21 @@
+{
+  "name": "旭川冬旅小誌",
+  "short_name": "旭川冬旅",
+  "description": "東京・北海道・旭川冬旅地點清單與每日行程手冊。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#274c46",
+  "icons": [
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
