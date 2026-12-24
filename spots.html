@@ -159,7 +159,7 @@
     .theme-magazine .results-head { margin-top:26px; padding-bottom:13px; border-bottom:2px solid #2e5553; }
     .theme-magazine .results-head h1, .theme-magazine .results-head h2 { font-family:"Noto Serif TC","Source Han Serif TC",serif; font-size:23px; letter-spacing:.08em; }
     .theme-magazine .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-    .theme-magazine .card { --sticker-paper:#dfe9b2; position:relative; padding:18px; border:1px solid #d7d0c2 !important; border-radius:0; background-color:#fffdf7 !important; background-image:repeating-linear-gradient(0deg,rgba(76,66,46,.025) 0,rgba(76,66,46,.025) 1px,transparent 1px,transparent 4px) !important; box-shadow:3px 4px 0 rgba(75,83,65,.08); }
+    .theme-magazine .card { --sticker-paper:#dfe9b2; position:relative; padding:18px; border:1px solid #d7d0c2 !important; border-radius:10px; background-color:#fffdf7 !important; background-image:repeating-linear-gradient(0deg,rgba(76,66,46,.025) 0,rgba(76,66,46,.025) 1px,transparent 1px,transparent 4px) !important; box-shadow:3px 4px 0 rgba(75,83,65,.08); }
     .theme-magazine .card.sticker-food { --sticker-paper:#f6c76d; background-color:#fff5dd !important; }
     .theme-magazine .card.sticker-sight { --sticker-paper:#b9b6e8; background-color:#f4f2ff !important; }
     .theme-magazine .card.sticker-snow { --sticker-paper:#9ed8ef; background-color:#eaf7fc !important; }
@@ -814,7 +814,7 @@
           ${p.weatherKey ? weatherMarkup(p.weatherKey) : ""}
           ${p.rating ? `<div class="rating-row"><span class="rating-star" aria-hidden="true">★</span><a class="rating" href="${escapeHtml(p.tabelog)}" target="_blank" rel="noopener noreferrer" aria-label="開啟 ${escapeHtml(p.name)} 的食べログ頁面">食べログ ${escapeHtml(p.rating)}</a><span class="rating-source">點擊查看店家頁</span></div>` : ""}
           <div class="code-row"><span class="code">${p.code ? `MAPCODE ${escapeHtml(p.code)}` : "MapCode 尚未整理"}</span>${p.code ? `<button class="copy" type="button" data-code="${escapeHtml(p.code)}" aria-label="複製 ${escapeHtml(p.name)} 的 MapCode">複製</button>` : ""}</div>
-          <div class="actions">${p.official ? `<a class="map-btn" href="${escapeHtml(p.official)}" target="_blank" rel="noopener noreferrer">↗ 官網</a><a class="map-btn" href="${escapeHtml(p.trailMap)}" target="_blank" rel="noopener noreferrer">↗ 雪道圖</a>` : ""}${p.map || p.name ? `<a class="map-btn" href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer">↗ Google Maps</a>` : ""}<div class="quick-actions"><button class="itin-btn" type="button" data-to-itin="${p.id}" aria-label="將 ${escapeHtml(p.name)} 加入行程" title="加入每日行程">${icons.calPlus}<span>行程</span></button><button class="save-btn ${saved ? "is-saved" : ""}" type="button" data-save="${p.id}" aria-label="${saved ? "從" : "加入"} ${escapeHtml(p.name)} 的收藏" title="${saved ? "移除收藏" : "加入收藏"}">${icons.heart}</button><button class="tag-btn" type="button" data-tags="${p.id}" aria-label="管理 ${escapeHtml(p.name)} 的標籤" title="管理標籤">${icons.tag}</button></div></div>
+          <div class="actions">${p.official ? `<a class="map-btn" href="${escapeHtml(p.official)}" target="_blank" rel="noopener noreferrer">↗ 官網</a><a class="map-btn" href="${escapeHtml(p.trailMap)}" target="_blank" rel="noopener noreferrer">↗ 雪道圖</a>` : ""}${p.map || p.name ? `<a class="map-btn" href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer">↗ 地圖</a>` : ""}<div class="quick-actions"><button class="itin-btn" type="button" data-to-itin="${p.id}" aria-label="將 ${escapeHtml(p.name)} 加入行程" title="加入每日行程">${icons.calPlus}<span>＋ 行程</span></button><button class="save-btn ${saved ? "is-saved" : ""}" type="button" data-save="${p.id}" aria-label="${saved ? "從" : "加入"} ${escapeHtml(p.name)} 的收藏" title="${saved ? "移除收藏" : "加入收藏"}">${icons.heart}</button><button class="tag-btn" type="button" data-tags="${p.id}" aria-label="管理 ${escapeHtml(p.name)} 的標籤" title="管理標籤">${icons.tag}</button></div></div>
           ${p.builtIn ? "" : `<div class="card-tools"><button class="edit-btn" type="button" data-edit="${p.id}">編輯</button><button class="delete-btn" type="button" data-delete="${p.id}">刪除</button></div>`}
           </div>
         </article>`;
@@ -934,8 +934,9 @@
       const toMin = t => { const m = String(t || "").match(/^(\d{1,2}):(\d{2})$/); return m ? Number(m[1]) * 60 + Number(m[2]) : 99999; };
       itin.days[dayIdx].stops.sort((a, b) => toMin(a.time) - toMin(b.time));
       writeStorage("asahikawa-itinerary-v1", itin);
+      localStorage.setItem("asahikawa-active-day-v1", String(dayIdx));
       itinAddDialog.close();
-      announce(`已將「${place.name}」加入 Day ${dayIdx + 1}${timeVal ? `（${timeVal}）` : ""}`);
+      announce(`已將「${place.name}」加入 Day ${dayIdx + 1}${timeVal ? `（${timeVal}）` : ""}，切回每日行程即可查看`);
     });
 
     function toggleSaved(placeId) {
