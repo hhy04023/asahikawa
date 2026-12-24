@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="assets/guide.css">
   <style>
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
     body { margin: 0; min-height: 100vh; line-height: 1.6; }
     button, input, textarea, select { font: inherit; }
@@ -915,12 +916,33 @@
         <button id="copy-line-itinerary" class="zine-btn primary" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>複製 LINE 純文字行程</span></button>
         <button id="copy-share-link" class="zine-btn" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg><span>複製一鍵匯入短連結</span></button>
       </div>
+      <div class="share-secondary-row" style="grid-template-columns:1fr;gap:6px;">
+        <label class="field" style="margin:0;">貼上分享短連結直接匯入（主畫面 App 專用）
+          <div style="display:flex;gap:6px;">
+            <input id="import-link-input" type="url" placeholder="貼上含 #z=... 或 #share=... 的分享網址" style="flex:1;min-width:0;">
+            <button id="apply-import-link" class="zine-btn primary" type="button" style="min-height:38px;padding:0 14px;flex:0 0 auto;">匯入</button>
+          </div>
+        </label>
+      </div>
       <div class="share-secondary-row">
         <button id="export-itinerary" class="zine-btn" type="button" style="min-height:36px;font-size:12px;"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg><span>匯出 .json 備份</span></button>
         <button id="import-trigger" class="zine-btn" type="button" style="min-height:36px;font-size:12px;"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 19h16"/></svg><span>匯入 .json 檔案</span></button>
         <input id="import-file" type="file" accept="application/json,.json" hidden>
       </div>
       <div class="dialog-actions"><button type="button" data-close-dialog>關閉</button></div>
+    </div>
+  </dialog>
+
+  <!-- Import Preview Dialog (PWA-safe, replaces native confirm) -->
+  <dialog id="import-preview-dialog">
+    <div class="dialog-body">
+      <h2>確認匯入旅遊手冊</h2>
+      <p class="dialog-help">系統會先自動備份你原本的資料，確認內容無誤後再匯入。</p>
+      <div id="import-preview-summary" class="meta-card" style="display:grid;gap:6px;font-size:13px;"></div>
+      <div class="dialog-actions">
+        <button type="button" data-close-dialog>取消</button>
+        <button id="confirm-import-btn" class="submit" type="button">確認匯入並覆蓋</button>
+      </div>
     </div>
   </dialog>
 
@@ -952,13 +974,62 @@
       return { uid: `s-${Math.random().toString(36).slice(2, 9)}`, placeId: found?.id || "", name: found?.name || name, group: found?.group || "景點", time, memo };
     }
 
+    function makeCustomStop(name, group, time, mapUrl, memo) {
+      return { uid: `s-${Math.random().toString(36).slice(2, 9)}`, placeId: "", name, mapUrl: mapUrl || "", coords: null, group: group || "景點", time: time || "", memo: memo || "" };
+    }
+
     function createDefaultItinerary() {
       return {
         tripTitle: "東京・北海道・旭川冬旅手冊",
         days: [
-          { id: "day-1", title: "抵達北海道・取車＆旭川拉麵", date: "Day 1", stops: [makeStopFromName("旭川機場", "13:30", "落地領取行李、換上保暖外套"), makeStopFromName("日產租車 旭川機場店", "14:15", "領車核對雪胎與雪刷"), makeStopFromName("Grandeur 北之森", "15:30", "辦理入住"), makeStopFromName("らーめんや天金 四条店", "18:00", "經典旭川醬油拉麵")] },
-          { id: "day-2", title: "神居滑雪＆滑後泡湯吃烤羊", date: "Day 2", stops: [makeStopFromName("神居滑雪場", "08:30", "確認即時天氣與雪況"), makeStopFromName("杜のSPA神楽", "16:30", "滑雪結束泡湯放鬆"), makeStopFromName("成吉思汗 大黒屋 五丁目店", "19:00", "建議提早領號碼牌")] },
-          { id: "day-3", title: "旭山動物園・湯咖哩＆採買", date: "Day 3", stops: [makeStopFromName("旭山動物園", "10:00", "留意企鵝散步時段"), makeStopFromName("奥芝商店 旭川亭", "13:30", "蝦味湯咖哩午餐"), makeStopFromName("回転寿しトリトン 旭神店", "18:30", "人氣迴轉壽司")] }
+          { id: "day-1", title: "花蓮出發・飛往羽田・住川崎", date: "", stops: [
+            makeCustomStop("接機出發", "交通", "07:30", "", ""),
+            makeCustomStop("抵達松山機場", "交通", "11:30", "松山機場", ""),
+            makeCustomStop("NH852 松山 T1→羽田", "航班", "13:30", "", "13:30 出發，17:25 抵達羽田"),
+            makeCustomStop("住川崎日航酒店", "住宿", "18:15", "川崎日航酒店", ""),
+            makeCustomStop("川崎Le FRONT", "購物", "18:30", "川崎Le FRONT", "")
+          ] },
+          { id: "day-2", title: "羽田飛旭川・機場取車・住旭川", date: "", stops: [
+            makeCustomStop("川崎日航酒店退房", "住宿", "09:00", "川崎日航酒店", "退房後行李寄放飯店"),
+            makeCustomStop("川崎逛街", "購物", "10:00", "LAZONA川崎廣場", ""),
+            makeCustomStop("NH4787（AirDo 營運）羽田 T2→旭川", "航班", "17:15", "", "17:15 出發，18:50 抵達旭川"),
+            makeStopFromName("日產租車 旭川機場店", "19:00", "旭川機場取車，核對雪胎與雪刷"),
+            makeStopFromName("Grandeur 北之森", "", "辦理入住"),
+            makeStopFromName("AEON Asahikawa Ekimae", "", "採買、晚餐")
+          ] },
+          { id: "day-3", title: "旭川滑雪・聖誕禮物公園・自駕", date: "", stops: [
+            makeStopFromName("ASAHI FLOW 旭川雪具租借店", "08:30", "領取雪具"),
+            makeStopFromName("聖誕禮物公園", "09:30", ""),
+            makeStopFromName("Grandeur 北之森", "", "")
+          ] },
+          { id: "day-4", title: "神居滑雪・旭川住宿・自駕", date: "", stops: [
+            makeStopFromName("神居滑雪場", "08:30", "確認即時天氣與雪況"),
+            makeStopFromName("Grandeur 北之森", "", "")
+          ] },
+          { id: "day-5", title: "神居滑雪・歸還雪具・旭川住宿", date: "", stops: [
+            makeStopFromName("神居滑雪場", "08:30", ""),
+            makeStopFromName("ASAHI FLOW 旭川雪具租借店", "17:00", "歸還雪具"),
+            makeStopFromName("Grandeur 北之森", "", "")
+          ] },
+          { id: "day-6", title: "旭川住宿・自駕自由行", date: "", stops: [
+            makeCustomStop("旭川自駕自由行（細節未定）", "景點", "", "", "")
+          ] },
+          { id: "day-7", title: "旭川還車・前往札幌・住札幌", date: "", stops: [
+            makeStopFromName("日產租車 旭川機場店", "10:30", "還車"),
+            makeCustomStop("JR 特急前往札幌", "交通", "", "", "約 1 小時 25 分"),
+            makeCustomStop("住札幌美居酒店", "住宿", "", "札幌美居酒店", "")
+          ] },
+          { id: "day-8", title: "新千歲飛羽田・住川崎", date: "", stops: [
+            makeCustomStop("札幌出發前往新千歲機場", "交通", "16:00", "新千歲機場", "約 16:00 出發"),
+            makeCustomStop("NH76 新千歲→羽田 T2", "航班", "18:30", "", "18:30 出發，20:10 抵達羽田 T2"),
+            makeCustomStop("住 Sotetsu Fresa Inn Kawasaki-Higashiguchi", "住宿", "", "Sotetsu Fresa Inn Kawasaki-Higashiguchi", "")
+          ] },
+          { id: "day-9", title: "川崎住宿・細節未定", date: "", stops: [
+            makeCustomStop("川崎自由活動（細節未定）", "住宿", "", "川崎", "")
+          ] },
+          { id: "day-10", title: "羽田飛松山・返台", date: "", stops: [
+            makeCustomStop("NH853 羽田→松山 T1", "航班", "12:45", "", "12:45 出發，15:50 抵達松山 T1")
+          ] }
         ]
       };
     }
@@ -1004,7 +1075,7 @@
 
     function createDefaultHandbook() {
       return {
-        trip: { title: "東京・北海道・旭川冬旅手冊", dest: "東京 / 北海道 / 旭川", startDate: "", endDate: "", flight: "", hotel: "", note: "冬季保暖、雪地駕車注意安全" },
+        trip: { title: "東京・北海道・旭川冬旅手冊", dest: "東京 / 北海道 / 旭川", startDate: "2027-02-27", endDate: "2027-03-08", flight: "", hotel: "", note: "冬季保暖、雪地駕車注意安全" },
         fxRate: 0.215,
         expenses: [
           { id: "e1", title: "範例：成吉思汗烤羊肉晚餐", amount: 6800, currency: "JPY", category: "餐飲", splitCount: 2, payer: "我", note: "現金/刷卡" }
@@ -1121,13 +1192,37 @@
       return true;
     }
 
-    function buildImportPreviewMessage(data) {
-      const days = Array.isArray(data?.itinerary?.days) ? data.itinerary.days : (Array.isArray(data?.days) ? data.days : []);
+    const importPreviewDialog = document.querySelector("#import-preview-dialog");
+    const importPreviewSummary = document.querySelector("#import-preview-summary");
+    let pendingImportData = null, pendingClearHash = false;
+
+    function openImportPreview(data, clearHashAfter = false) {
+      const clean = sanitizeImportedData(data);
+      if (!clean) return false;
+      const days = clean.itinerary?.days || [];
       const stopsCount = days.reduce((sum, d) => sum + (Array.isArray(d?.stops) ? d.stops.length : 0), 0);
-      const expCount = Array.isArray(data?.handbook?.expenses) ? data.handbook.expenses.length : 0;
-      const title = data?.handbook?.trip?.title || data?.itinerary?.tripTitle || "旅遊手冊";
-      return `偵測到旅伴分享的旅遊手冊，請確認內容後再匯入：\n\n・名稱：${title}\n・行程：共 ${days.length} 天（${stopsCount} 個站點）\n・記帳：${expCount} 筆\n\n是否匯入並覆蓋目前手冊？（系統會自動備份原本的資料）`;
+      const expCount = Array.isArray(clean.handbook?.expenses) ? clean.handbook.expenses.length : 0;
+      const title = clean.handbook?.trip?.title || clean.itinerary?.tripTitle || "旅遊手冊";
+      pendingImportData = data;
+      pendingClearHash = clearHashAfter;
+      importPreviewSummary.innerHTML = `
+        <div><strong>手冊名稱：</strong>${escapeHtml(title)}</div>
+        <div><strong>行程內容：</strong>共 ${days.length} 天（${stopsCount} 個站點）</div>
+        <div><strong>記帳紀錄：</strong>${expCount} 筆</div>`;
+      importPreviewDialog.showModal();
+      return true;
     }
+
+    document.querySelector("#confirm-import-btn").addEventListener("click", () => {
+      if (pendingImportData && applyImportedData(pendingImportData)) {
+        importPreviewDialog.close();
+        backupDialog.close();
+        if (pendingClearHash) history.replaceState(null, "", location.pathname + location.search);
+        announce("已成功代入旅伴的旅遊手冊！");
+      }
+      pendingImportData = null;
+      pendingClearHash = false;
+    });
 
     /* Check if opened via #z=... (compressed) or #share=... (legacy) link from companion */
     function toBase64Url(bytes) {
@@ -1151,22 +1246,27 @@
       }
       return `#share=${encodeURIComponent(btoa(unescape(encodeURIComponent(raw))))}`;
     }
+    async function parseShareStringToData(raw) {
+      const text = String(raw || "").trim();
+      if (!text) return null;
+      const hashIdx = text.indexOf("#");
+      const hash = hashIdx >= 0 ? text.slice(hashIdx) : text;
+      if (hash.startsWith("#z=")) {
+        const bytes = fromBase64Url(hash.slice(3).trim());
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+        return JSON.parse(await new Response(stream).text());
+      }
+      if (hash.startsWith("#share=")) {
+        const b64 = decodeURIComponent(hash.slice(7).trim());
+        return JSON.parse(decodeURIComponent(escape(atob(b64))));
+      }
+      return JSON.parse(text);
+    }
     (async function checkSharedHash() {
+      if (!location.hash.startsWith("#z=") && !location.hash.startsWith("#share=")) return;
       try {
-        let data = null;
-        if (location.hash.startsWith("#z=")) {
-          const bytes = fromBase64Url(location.hash.slice(3));
-          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-          const text = await new Response(stream).text();
-          data = JSON.parse(text);
-        } else if (location.hash.startsWith("#share=")) {
-          const b64 = decodeURIComponent(location.hash.slice(7));
-          data = JSON.parse(decodeURIComponent(escape(atob(b64))));
-        }
-        if (data && confirm(buildImportPreviewMessage(data)) && applyImportedData(data)) {
-          history.replaceState(null, "", location.pathname + location.search);
-          setTimeout(() => announce("已成功代入旅伴的旅遊手冊！"), 300);
-        }
+        const data = await parseShareStringToData(location.hash);
+        if (data) openImportPreview(data, true);
       } catch {}
     })();
 
@@ -1272,7 +1372,7 @@
       return m ? m[1].replace(/\s+/g, "") : "";
     }
     function buildDayRouteUrl(stops) {
-      const queries = stops.filter(s => s.group !== "航班" && !/出發機場|桃園機場|松山機場|高雄機場/.test(s.name || "")).map(s => {
+      const queries = stops.filter(s => s.group !== "航班" && !/接機出發|出發機場|桃園機場|松山機場|高雄機場/.test(s.name || "")).map(s => {
         if (Array.isArray(s.coords) && s.coords.length === 2) return `${s.coords[0]},${s.coords[1]}`;
         if (s.mapUrl) return extractQueryFromMapsUrl(s.mapUrl, s.name);
         const p = resolvePlace(s);
@@ -1812,7 +1912,18 @@
       return lines.join("\n").trim();
     }
 
-    document.querySelector("#backup-btn").addEventListener("click", () => backupDialog.showModal());
+    document.querySelector("#backup-btn").addEventListener("click", () => {
+      document.querySelector("#import-link-input").value = "";
+      backupDialog.showModal();
+    });
+    document.querySelector("#apply-import-link").addEventListener("click", async () => {
+      const raw = document.querySelector("#import-link-input").value.trim();
+      if (!raw) return announce("請先貼上分享網址");
+      try {
+        const data = await parseShareStringToData(raw);
+        if (!openImportPreview(data, false)) throw new Error();
+      } catch { announce("分享連結格式不正確，請確認是否完整複製"); }
+    });
     document.querySelector("#copy-line-itinerary").addEventListener("click", async () => {
       const text = formatLineItinerary();
       try { await navigator.clipboard.writeText(text); announce("已複製 LINE 純文字行程，可直接貼給旅伴！"); }
