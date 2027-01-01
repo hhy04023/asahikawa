@@ -1,8 +1,8 @@
 {
   "source_name": "國土交通省 道路情報提供系統",
   "source_url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spTukokisei_81_1.html?page=10&zoom=9&ido=43.770&keido=142.365",
-  "fetched_at": "2027-01-01T01:40:56.999Z",
-  "official_updated_at": "2027年01月01日10時40分更新",
+  "fetched_at": "2027-01-01T08:55:37.152Z",
+  "official_updated_at": "2027年01月01日17時50分更新",
   "meshes": [
     "6542"
   ],
